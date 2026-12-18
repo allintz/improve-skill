@@ -1,13 +1,13 @@
 ---
 name: improve-skill
-description: Help a user understand, redesign, test or improve a reusable AI skill, prompt, agent or workflow. Use when a skill feels unfinished, results vary, actions go wrong, a judge needs checking or the user wants to compare approaches. Use the domain skill for ordinary execution and one-off content reviews.
+description: Build and calibrate an automated judge, then use it to iteratively improve prompts, reusable AI skills, agents and workflows. Use when a skill feels unfinished, results vary, actions go wrong, a judge needs checking or the user wants to compare approaches. Use the domain skill for ordinary execution and one-off content reviews.
 ---
 
 # Improve a skill
 
-Start by understanding what the skill is for. Help the user decide what should change, then gather the smallest amount of evidence that could change that decision. Keep the user involved where their judgment matters. Do the inspection, preparation and testing yourself when authorized.
+For prompt improvement, build an automated judge the user can trust. First improve the judge with human feedback. Then freeze the judge and let it drive repeated revisions of the working prompt. The user sets the standard and decides what to adopt. The assistant performs the intermediate trials. Keep the two prompts, their versions and their scores separate.
 
-## 1. Ask about the skill
+## 1. Understand the job
 
 Read the request and available instructions first. Locate the version the user actually runs, including its trigger, helper scripts and tools. Check for a second copy before editing. If the target is unclear, ask which skill they mean.
 
@@ -20,7 +20,7 @@ For an open-ended improvement, start a short conversation. Ask **one concrete, o
 
 If the user is unsure, use a concrete example from the task and offer a tentative interpretation in plain language. Don't make them design a scoring system. Respect a direct request for a specific edit, a plan, an independent run or a review of an existing judge. Resume an ongoing conversation at the unresolved decision.
 
-## 2. Walk through the current and ideal experience
+### Trace one real use
 
 Trace one example from the user's request through the actual inputs, handoffs, tools and result. Use existing work first. Reproduce safely if needed. Inspect the output or the destination itself. Separate what you observed from what you inferred.
 
@@ -28,27 +28,39 @@ Map the current experience alongside the desired one. Include who does what, whe
 
 Show the first consequential gap and a success worth preserving. Distinguish a missing step, an unclear requirement, a failed tool, poor output, a delivery problem and a bad evaluation. Consider a simpler workflow, including removing a step. If several goals compete, recommend the first one to address and explain the tradeoff. Let the user correct the picture before investing in a large trial. For diagnosis only, stop with evidence and the next useful check.
 
-## 3. Choose how to tell whether it improved
+## 2. Build the judge with the user
 
-State the proposed outcome, one unacceptable regression and what would change your recommendation. Match the check to the job.
+Turn the gap into concrete grading rules. Collect representative inputs, good results, bad results and difficult cases. Include an attractive answer with a consequential error and a good answer a strict rule might punish. Identify the right unit of judgment. For example, a single question cannot establish whether a course progresses well.
 
-- **Unfinished workflow.** Prototype the smallest complete path. Compare against the current draft or a plain request. Treat the result as provisional until tested on real uses.
-- **Observable behavior.** Check the actual result, facts, format or state directly. For actions, use a mock destination when appropriate. Test a normal case, a near miss, a failure and a retry. Inspect unintended changes too.
-- **Quality or taste.** Use the user's own judgment where practical. If a judge will guide the decision, [review the judge with the user](references/judging.md#calibrate-with-the-user) before relying on it. Show the exact prompt, flag assumptions, explain how the judges differ and invite edits. Take one example at a time. Collect the user's ratings before revealing the judges' scores and reasons. Resolve consequential differences together. Recheck the judge on fresh cases before using it to rank versions or tune the generator. Reuse matching calibration or respect an explicit request to proceed independently.
+Write a runnable judge prompt with the audience, prior knowledge, evidence, scoring anchors, serious failures and uncertainty rules. Require a specific reason for every score. Separate factual checks from preferences. A good average cannot excuse a material error. If a learner sees the question first, record the first judgment before showing the answer.
 
-Combine checks when needed. A good score cannot override an observed error. Judge the right unit, such as a set of lessons for progression or repeated runs for reliability.
+Follow [the judge guide](references/judging.md#calibrate-with-the-user). Show the actual prompt and let the user change it. Review one example at a time. Hide the judge's scores and reasons until the user has given their own assessment. Discuss the most consequential difference. Preserve the user's original score, the judge's score, their explanations and the agreed outcome. Revise the judge first. Repeat with new examples until the user is satisfied or explicitly asks for independent work.
 
-## 4. Try a change in isolation
+## 3. Check the judge and freeze the rules
 
-Keep a snapshot of the original. Form a specific hypothesis about where a change will help and where it might hurt. Try a working alternative in a separate copy before replacing a default. Use a broader redesign when the workflow itself is missing a step. Keep unrelated changes out of the comparison.
+Test against fresh human judgments, including a good case and a serious failure. Report which mistakes it missed, which good results it rejected, how far the scores differed and whether it gave the right reasons. A small pilot establishes limited evidence. Reuse a trusted judge only for a matching task. Keep three separate groups of cases.
 
-Compare against the active version and the simplest credible alternative under comparable conditions. Test the original problem, a new case that did not shape the fix and a case that should stay good. When evidence is scarce, report the limit. Keep unsuccessful attempts visible. If an issue persists, revisit the diagnosis before adding more rules.
+- **Calibration** checks the judge against decisions settled with the user. Keep expected ratings private from all model roles.
+- **Development** supplies repeated feedback to the prompt writer. Include old successes to protect.
+- **Final test** stays out of the search. Reserve whole related groups together. Retire the examples after opening them.
 
-Use [the comparison guide](references/comparisons.md) for larger trials, hiding version identities, comparing models or effort, evaluating synthesis, and keeping a record of inputs, settings, costs and outcomes. Protect private examples and results. If identifying the best answer could bias the review, have fresh reviewers judge anonymized outputs before revealing the versions.
+Freeze the accepted judge prompt, model, evidence, checks, cases and decision rules. Record a time and call budget, how much improvement is meaningful, how much loss is tolerable and how long to continue without progress. Do not start unattended optimization until the user trusts the judge and the run is authorized. A changed judge starts a new evaluation with a rescored baseline.
 
-## 5. Decide, apply and verify
+## 4. Run the automated prompt loop
 
-Show the most informative before-and-after example. Explain what improved, what got worse, what stayed the same and what remains uncertain. Recommend adopting the change, narrowing it, running a specific additional test or keeping the original. Include the strongest counterexample. Do not force a winner.
+For a text prompt, prepare a private plan and use [the optimization runner](references/optimization.md). The agent handles setup and monitoring. Use the bundled offline demo to test the mechanics without model calls. Keep private plans and results outside the skill and its repository. If running in chat, use the same procedure with separate, fresh model contexts. State the actual execution method and any limits on unattended operation.
+
+1. Preserve the original prompt. Run it on the development set and record outputs, independent scores, reasons and objective checks.
+2. Give a separate editor the best prompt, development failures and the last rejected change. Ask for one targeted revision and a testable hypothesis. Keep control labels and final cases hidden.
+3. Generate new outputs under matched conditions. Let the fixed judge score each without version names or other ratings. Repeat across the full development set, including protected examples. Check facts and hard constraints directly where possible.
+4. Keep a challenger only if it achieves the agreed improvement without critical failures, unknowns or unacceptable losses. Preserve rejected trials. Repeat from the strongest qualifying prompt. Never rewrite the judge to rescue a candidate.
+5. Stop at the agreed limits or a plateau. Pause for human review if the judge slips on control cases or the task changes. Save checkpoints, account for interrupted calls and report incomplete runs honestly. A normal rejected round does not require another user decision.
+
+For an unfinished skill, prototype a complete path before comparing prompts. For a directly observable fault, inspect the actual result and use a deterministic check. For actions, use a mock destination and test a failure, retry and near miss. Use [the comparison guide](references/comparisons.md) for larger studies, simple alternatives, model and effort comparisons, masking and synthesis.
+
+## 5. Verify on untouched tasks and decide
+
+Freeze the finalist before using the reserved cases. Compare it with the original once under matched conditions. Show the strongest gain, worst regression, remaining uncertainty, resources used and recommended action. A development win alone is insufficient. If results conflict or are tied, keep the original pending stronger evidence. A further search needs fresh final cases.
 
 For an authorized change, reconcile concurrent edits, apply only the agreed scope and keep a rollback copy. Validate the files and rerun a representative example against the active version. Check a case that should stay untouched. Distinguish a staged trial, an installed change and a published release. Publishing or other external actions require authorization.
 

@@ -1,4 +1,4 @@
 interface:
   display_name: "Improve a skill or prompt"
-  short_description: "Trace a real use, test a change and decide what to keep"
-  default_prompt: "Use $improve-skill to understand what I want this skill to do, find the main gap and test a better approach."
+  short_description: "Calibrate a judge and run repeated prompt experiments"
+  default_prompt: "Use $improve-skill to understand my workflow, calibrate an automated judge with me and use it to test prompt improvements."

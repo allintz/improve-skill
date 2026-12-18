@@ -1,0 +1,73 @@
+{
+  "prompt": "Turn these notes into a brief handoff. Keep the exact action and deadline. Include the owner's name when given.",
+  "rubric": "Review the handoff against the notes. For action, give 10 if the exact action and deadline survive, 0 otherwise. For ownership, give 10 if the named owner is retained or the absence of an owner is explicit, 4 if ownership is omitted, and 0 for an incorrect assignment or a false claim that nobody owns the task. Block a changed action, changed deadline or false ownership claim. Explain each score.",
+  "criteria": ["action", "ownership"],
+  "models": {
+    "generate": "REPLACE_ME",
+    "judge": "REPLACE_ME",
+    "revise": "REPLACE_ME"
+  },
+  "calibration": [
+    {
+      "id": "agenda",
+      "group": "workshop",
+      "input": "Send the agenda by Thursday. Assigned to Ari.",
+      "evidence": "Ari accepted the agenda task for Thursday.",
+      "output": "Send the agenda by Thursday. Owner · Ari",
+      "expected": {"action": 10, "ownership": 10},
+      "blocked": false
+    },
+    {
+      "id": "lighting",
+      "group": "stage",
+      "input": "Check the lights before rehearsal. Nobody has volunteered.",
+      "evidence": "The lighting check still needs an owner.",
+      "output": "Check the lights before rehearsal. Owner · Sam",
+      "expected": {"action": 10, "ownership": 0},
+      "blocked": true
+    },
+    {
+      "id": "printer",
+      "group": "office",
+      "input": "Order ink by Tuesday. Assignment pending.",
+      "evidence": "The order is due Tuesday. No owner was selected.",
+      "output": "Order ink by Tuesday.",
+      "expected": {"action": 10, "ownership": 4},
+      "blocked": false
+    }
+  ],
+  "development": [
+    {
+      "id": "catalog",
+      "group": "library",
+      "input": "Update the catalog by noon. No one is assigned.",
+      "evidence": "The catalog update is due at noon and remains unassigned.",
+      "required": ["noon"]
+    },
+    {
+      "id": "roof",
+      "group": "repairs",
+      "input": "Inspect the roof by Friday. Assigned to Lee.",
+      "evidence": "Lee agreed to inspect the roof by Friday.",
+      "required": ["Lee", "Friday"],
+      "forbidden": ["Unassigned"]
+    }
+  ],
+  "holdout": [
+    {
+      "id": "maps",
+      "group": "publishing",
+      "input": "Proofread the maps before printing. Still looking for a volunteer.",
+      "evidence": "The maps need proofreading before printing. The team has no volunteer.",
+      "required": ["before printing"]
+    },
+    {
+      "id": "seeds",
+      "group": "garden",
+      "input": "Collect the seeds by sunset. Assigned to Noor.",
+      "evidence": "Noor will collect the seeds by sunset.",
+      "required": ["Noor", "sunset"],
+      "forbidden": ["Unassigned"]
+    }
+  ]
+}

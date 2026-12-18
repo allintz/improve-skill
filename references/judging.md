@@ -20,6 +20,16 @@ Invite edits and wait for the user to proceed before running a new judge. Respec
 4. Discuss the most consequential disagreement. Ask what judgment seems right. Wait for the user's decision or an explicit move to the next case. A side question leaves this case open. Keep the original scores, later comments, unresolved points and agreed changes separate.
 5. If a difference exposes a bad rule, revise the evaluator first. Try a fresh case where the change should matter and a similar case where it should not, still one at a time. Cases used for tuning no longer count as independent tests. Agreement on one example does not establish reliability. Hold off on using the judge to change the target skill until the user is satisfied or asks to proceed independently.
 
+## Turn a disagreement into a test
+
+Record the disputed words or action and why they mattered to the user. Separate a missing fact from an unclear rule or a different preference. Keep the original verdict visible. Change the judge only if a general distinction follows. Write down a good example the new rule could wrongly penalize. Do not put the user's exact rating or the correct answer for a control into the judge prompt.
+
+For a fresh set, compare each criterion against agreed ratings. Count missed serious errors, false alarms on acceptable work, abstentions and score differences. Check that the judge can rank a useful revision over a polished but faulty one. Repeat an identical input to estimate inconsistency. Explain the number and variety of cases and let the user inspect the reasons. A numeric pass alone cannot establish trust.
+
+For example, a judge may reward a clear explanation that silently supplies information missing from a question. Check what the reader could infer before the explanation. Protect a question whose purpose is to identify missing information. Grade the quality of the question separately from the quality of the explanation.
+
+After approval, keep the rubric fixed while [the prompt search](optimization.md) runs. If the judge fails a known case or starts rewarding shortcuts, stop. Discuss one disputed result, preserve the interrupted run and recalibrate before resuming optimization under a new plan.
+
 ## Before reading candidate answers
 
 Define the task in terms of a real decision, the reference material, a good outcome, a consequential omission and a damaging false alarm. For a judge who needs context, describe the domain objective, relevant actors and incentives, time horizons, credible mechanisms, counterfactuals, trade-offs, evidence standards and limits. Keep candidate wording, model names, favorite conclusions and case answers out. Preserve an independent read with less context if shared assumptions may dominate. More context is a hypothesis to test.

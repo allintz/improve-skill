@@ -1,20 +1,16 @@
 # Improve a skill
 
-Bring a skill that feels unfinished, a task you keep fixing by hand, or a result you don't trust. The first step is a conversation about what you want the skill to do for you.
+Build an automated judge you trust, then let it test and improve a prompt for hours. You decide what good work looks like, review one example at a time and set the limits. The skill handles the repeated trials and brings back a candidate for you to inspect.
 
-> **Try saying**
->
-> “Use $improve-skill to help me rethink my quiz writer. I spend more time fixing questions than I expected. Start by asking me about the skill.”
+> “Use $improve-skill to help me improve my quiz writer. Start by asking me about the skill. I want to check the judge together before it starts changing the prompt.”
 
-![Five stages. Talk through the job, trace a real use, choose how to check the result, test a change, and decide what to keep. A rough idea gets a prototype, an observable outcome gets a direct check, and a question of quality gets a human review.](docs/journey.svg)
+![Five stages. Describe the job, teach the judge, test its decisions, run repeated trials with a fixed judge, and compare the strongest prompt with the original on untouched tasks.](docs/journey.svg)
 
-**[Walk through an example](#the-journey)** &nbsp; · &nbsp; **[Try a practice round](#try-a-practice-round)** &nbsp; · &nbsp; **[Install the skill](#install-the-skill)**
+**[Walk through an example](#the-journey)** &nbsp; · &nbsp; **[Try the review](#try-a-practice-round)** &nbsp; · &nbsp; **[Run the offline demo](#try-the-automated-loop)** &nbsp; · &nbsp; **[Install](#install-the-skill)**
 
 ## The journey
 
-Imagine you have a skill that turns lesson plans into practice questions. You know something feels off, but you haven't decided what to change. Here's how a session could unfold.
-
-### 01 &nbsp; Tell the skill about the job
+### 01 &nbsp; Start with the job
 
 The assistant reads the instructions and uses what you already shared. Then it asks one question, listens, and chooses the next question based on your answer.
 
@@ -30,37 +26,15 @@ The assistant reads the instructions and uses what you already shared. Then it a
 >
 > **You** &nbsp; Picking the concepts. I want it to handle the wording.
 
-**What you get** &nbsp; A short description of the job, the audience, what gets in your way and what should stay under your control. If you have only a rough idea, start with the next task you'd like to hand over.
+The assistant traces a real request from the lesson plan to the learner’s screen. One exercise asks which route is “better.” One route is cheaper and the other is faster. The explanation finally tells you that speed matters.
 
-### 02 &nbsp; Walk through one real use
+Did the writer receive the goal *choose the fastest route*? If it disappeared during import, fix the import and check the result. Suppose the goal reached the writer and was lost in the wording. That's a good place to test a prompt change.
 
-The assistant follows the request through the version you actually run. It checks the inputs, instructions, tools and final result. You see where that experience diverges from the one you want.
-
-| Moment | What happens today | What you wanted |
-| --- | --- | --- |
-| Start | You pick a lesson about choosing the fastest route. | Keep that choice with you. |
-| Draft | The writer asks which route is “better.” One is cheaper and one is faster. | A beginner can tell which feature to compare. |
-| Review | The explanation finally says speed matters. You rewrite the question. | You check the substance and move on. |
-
-The first thing to check is whether the writer received the word *fastest*. If it disappeared during import, changing the writing instructions will miss the cause. If it reached the writer, ask where it disappeared from the question.
-
-**Your decision** &nbsp; Does this describe the problem worth fixing first? For a diagnosis, you can stop here with the evidence and a recommended next check.
-
-### 03 &nbsp; Choose how you'll know it works
-
-The assistant proposes a test that fits the problem. Some skills need more than one kind of check.
-
-| Starting point | What happens next | What counts as progress |
-| --- | --- | --- |
-| **A rough idea** | Sketch one complete interaction on a representative task. Compare it with asking directly. | You can see what the skill would take over, what it needs and what it would hand back. |
-| **An observable failure** | Check the actual output, source or destination. For a tool, try a failure and a retry in a safe test setup. | The intended change happens once, and unrelated items stay untouched. |
-| **A judgment about quality** | Look at examples together. If an AI reviewer will help, check its judgment before relying on it. | It identifies what matters to you and can explain why, including when an example is already good. |
-
-#### How the review works
+### 02 &nbsp; Teach the judge what matters
 
 A *judge* is an AI reviewer following written instructions. The assistant shows you the exact instructions, assumptions about the audience and what differs between reviewers. You can change the prompt before any new scoring.
 
-1. **Read one example.** In the quiz, see the question first, then its answer and explanation. Rate the parts you can judge. Add a note or skip an uncertain check.
+1. **Read one example.** In the quiz, see the question first, then its answer and explanation. Rate the parts you can judge from 0 to 10. Higher is better. Add a note or skip an uncertain check.
 2. **Reveal the scores.** Compare your ratings with the judges' independent ratings. Select a row to see their reasons and comment on the difference.
 3. **Talk through the biggest disagreement.** Did the judge catch the same issue? Check facts against evidence. Keep your initial scores separate from the judgment you reach together.
 4. **Check the judge again.** If you revise its rules, try a new ambiguous question and a question that already names the priority clearly. Move on when you're satisfied, one example at a time.
@@ -69,9 +43,30 @@ A *judge* is an AI reviewer following written instructions. The assistant shows 
 
 Two runs of one model can show whether it gives consistent answers. They can share a blind spot. The assistant tells you when reviewers share a model or prompt.
 
-### 04 &nbsp; Try a change without losing the original
+### 03 &nbsp; Test the judge and lock its rules
 
-Suppose the writer received the lesson goal and then dropped it. The assistant tries one change in a separate copy.
+Try fresh examples and check the judge against decisions you’ve made. Include a clear question, an ambiguous one, a polished factual mistake and a case where the evidence is missing. Look at missed errors, false alarms, score differences and the reasons. A judge that gives reassuring numbers for the wrong reasons needs more work.
+
+Keep three sets of examples separate.
+
+| Set | Who sees it | What it tells you |
+| --- | --- | --- |
+| Judge checks | You and the judge. The judge never sees your scores. | Can it catch a serious error and recognize a good result? |
+| Practice tasks | The writer, judge and prompt editor each see the parts they need. | Which changes help across different inputs? |
+| Final test | Only the writer and judge, after the search ends. You see the results. | Does the improvement carry over to new tasks? |
+
+**You decide when to trust the judge.** Once you approve it, the rules, models and test cases stay fixed for this run. If a rule changes, check the new judge and score the original prompt again.
+
+### 04 &nbsp; Run the automated loop
+
+> “Try up to 30 revisions over four hours, with a maximum of 300 model calls. Stop after three rounds without improvement. Show me the best prompt and the biggest thing it made worse.”
+
+The runner first scores the original prompt. Then it repeats the following steps without asking you to approve every draft.
+
+1. **Generate and judge.** Run the strongest prompt on the practice tasks. Score the results without revealing which prompt produced them. Save the ratings, reasons and examples.
+2. **Revise.** Give a separate editor the current prompt, its results and the last rejected change. Ask for one change and a prediction about what it will fix.
+3. **Retest.** Run the new prompt on the same tasks. Keep it only if the gain is large enough, the good cases hold up and every critical check passes. A factual error can veto a higher average.
+4. **Repeat or stop.** Continue from the best qualifying prompt. Save progress after each call. Stop for review if the judge starts missing known cases. Stop the search when progress stalls or a limit is reached.
 
 | | Example |
 | --- | --- |
@@ -79,31 +74,31 @@ Suppose the writer received the lesson goal and then dropped it. The assistant t
 | **Proposed rule** | When options involve a tradeoff, state what the traveler is trying to achieve before asking for a choice. |
 | **Trial revision** | You want the shortest trip. Route A takes 12 minutes and costs &#36;4. Route B takes 20 minutes and costs &#36;2. Which route should you take? |
 
-Before running the trial, agree on what would count as a failure. Here, the question should give the learner a goal without giving away the answer.
+A rule to *always* state the goal might spoil exercises where spotting missing information is the point. Include one such exercise in the practice set. The editor can use a rejected trial to propose a narrower rule.
 
-- **Retry the original case.** Did the change fix the problem you saw?
-- **Try a fresh case.** Does it help when a shopper weighs price against durability?
-- **Protect a success.** Does it leave a clear question alone? Can a learner still practice identifying an unstated goal when that is the lesson itself?
+### 05 &nbsp; Verify on untouched tasks
 
-The assistant compares the current version with the revision and a simple alternative under similar conditions. It reports failures, tradeoffs and missing evidence. These examples illustrate a test plan. A real session uses actual results.
+Freeze the strongest candidate and compare it with the original on the reserved tasks. Does the change also help when a shopper weighs price against durability? Inspect the best gain, worst loss and any uncertain facts. A tie, a failed check or an unfinished comparison leaves the original in place.
 
-### 05 &nbsp; Decide what to keep and verify it
-
-| What you learn | What the assistant recommends |
-| --- | --- |
-| The revision helps on fresh examples and preserves good results. | Adopt the smallest change that explains the improvement. |
-| It fixes the example but spoils a different kind of lesson. | Narrow the rule or keep the original. |
-| The evidence is mixed. | Show the strongest counterexample and name one more useful test, or leave the decision open. |
-
-If you ask for the change, the assistant keeps a way back, applies it to the active copy and checks it on a representative task and a case that should stay untouched. It distinguishes a trial, an installed change and a public release. Publication requires your permission.
-
-**What you leave with** &nbsp; A clear decision, a before-and-after example, what was tested, what remains uncertain, how to undo an adopted change and what to watch for on the next real use. Private examples and personal feedback stay with your project.
+**You decide what to keep.** The runner saves a candidate and its history. It never replaces the active prompt. If you choose to adopt a change, the assistant keeps a way back and checks the installed version. Publishing requires your permission.
 
 ## Try a practice round
 
 [Open the practice file](docs/practice.html) and choose **Download raw file** on GitHub. Open the downloaded file in a browser. Swipe left or right, or tap an exact score. Review your notes before revealing the comparison.
 
-This is a fictional example of the review in step 3. The two sample reviews are prewritten. The file makes no AI requests and keeps your practice notes in the browser tab.
+This is a fictional example of the review in step 2. The two sample reviews are prewritten. The file makes no AI requests and keeps your practice notes in the browser tab.
+
+## Try the automated loop
+
+From the skill directory on macOS or Linux with Python 3.10 or later, run the following command with a new destination folder.
+
+```sh
+python3 -B scripts/optimize.py demo ../handoff-demo
+```
+
+This scripted demo uses no model calls. It tries a change that labels every task unassigned, rejects it because it erases a real owner, then keeps a narrower rule. Three ties end the search. The runner tests the winner on fresh tasks.
+
+For a live trial, follow the [run guide](references/optimization.md). It covers the [example plan](examples/plan.json), judge review, time and call limits, pausing and resuming. The runner uses a signed-in Codex CLI and runs while the process and computer stay active. Calls consume quota and may incur charges. Keep private plans, examples and results outside the repository.
 
 ## Install the skill
 
@@ -126,3 +121,5 @@ Start a new session and ask **“Use $improve-skill to help me improve …”** 
 | [Comparison guide](references/comparisons.md) | Choose a fair comparison, protect fresh examples and interpret mixed results. |
 | [Working lessons](references/lessons.md) | Decide when an observation is worth keeping. |
 | [Optional Python helper](scripts/casepack.py) | Make shuffled, neutrally named copies of text answers. Keep the private key separate and check the text for identifying details. |
+| [Automated trials](scripts/optimize.py) | Check a judge, run a bounded prompt search and save the final comparison. |
+| [Offline tests](tests/test_optimize.py) | Run `python3 -B -m unittest discover -s tests` to check the runner. |
