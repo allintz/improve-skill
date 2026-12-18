@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="892" viewBox="0 0 1080 892" role="img" aria-labelledby="title desc">
+  <title id="title">How a skill gets better</title>
+  <desc id="desc">Start by talking about the job. Walk through one use. Choose a prototype, direct check or quality review. Test one change against the original. Then decide what to keep and verify the working version.</desc>
+  <rect width="1080" height="892" rx="26" fill="#f4f6f1"/>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#122f2a">
+    <text x="36" y="55" font-size="34" font-weight="700" letter-spacing="-.9">How a skill gets better</text>
+    <text x="1042" y="51" text-anchor="end" font-size="17" letter-spacing="1.9" font-weight="700" fill="#45635d">YOUR JOURNEY</text>
+    <path d="M62 125V785" stroke="#95b1a9" stroke-width="3" stroke-dasharray="6 7"/>
+    <g transform="translate(0 83)">
+      <rect x="115" width="933" height="130" rx="19" fill="#fff"/>
+      <circle cx="62" cy="65" r="30" fill="#00604e"/>
+      <text x="62" y="73" font-size="23" font-weight="700" fill="#fff" text-anchor="middle">01</text>
+      <text x="141" y="40" font-size="27" font-weight="700" letter-spacing="-.6">Talk about the job</text>
+      <text x="141" y="78" font-size="22" fill="#294d45">What should the skill take off your plate?</text>
+      <text x="141" y="106" font-size="22" fill="#294d45">Which decisions do you want to keep?</text>
+      <rect x="704" y="16" width="326" height="98" rx="14" fill="#d8f4e3"/>
+      <text x="724" y="49" fill="#065641" font-size="16" font-weight="700" letter-spacing="1.1">YOU GET</text>
+      <text x="724" y="82" fill="#065641" font-size="22" font-weight="700">A clear goal and limits</text>
+    </g>
+    <g transform="translate(0 227)">
+      <rect x="115" width="933" height="130" rx="19" fill="#fff"/>
+      <circle cx="62" cy="65" r="30" fill="#00604e"/>
+      <text x="62" y="73" font-size="23" font-weight="700" fill="#fff" text-anchor="middle">02</text>
+      <text x="141" y="40" font-size="27" font-weight="700" letter-spacing="-.6">Walk through one use</text>
+      <text x="141" y="78" font-size="22" fill="#294d45">Follow a real request from input to result.</text>
+      <text x="141" y="106" font-size="22" fill="#294d45">Compare it with your ideal experience.</text>
+      <rect x="704" y="16" width="326" height="98" rx="14" fill="#d8f4e3"/>
+      <text x="724" y="49" fill="#065641" font-size="16" font-weight="700" letter-spacing="1.1">YOU PICK</text>
+      <text x="724" y="82" fill="#065641" font-size="22" font-weight="700">The first gap to address</text>
+    </g>
+    <g transform="translate(0 371)">
+      <rect x="115" width="933" height="200" rx="19" fill="#e9e3fb"/>
+      <circle cx="62" cy="100" r="30" fill="#5b3999"/>
+      <text x="62" y="108" font-size="23" font-weight="700" fill="#fff" text-anchor="middle">03</text>
+      <text x="141" y="41" font-size="27" fill="#3e2675" font-weight="700" letter-spacing="-.6">Choose how to check progress</text>
+      <text x="1023" y="38" fill="#5d4888" font-size="17" text-anchor="end">Use the checks that fit the job.</text>
+      <g fill="white">
+        <rect x="133" y="60" width="290" height="122" rx="14"/>
+        <rect x="436" y="60" width="290" height="122" rx="14"/>
+        <rect x="739" y="60" width="290" height="122" rx="14"/>
+      </g>
+      <g font-size="22" font-weight="700" fill="#462780">
+        <text x="154" y="95">Rough idea</text>
+        <text x="457" y="95">Observable failure</text>
+        <text x="760" y="95">Quality or taste</text>
+      </g>
+      <g font-size="21" fill="#423b54">
+        <text x="154" y="129">Sketch one complete</text>
+        <text x="154" y="156">example together.</text>
+        <text x="457" y="129">Check the actual result,</text>
+        <text x="457" y="156">including what changed.</text>
+        <text x="760" y="129">Check the judge’s rules.</text>
+        <text x="760" y="156">Rate, reveal and discuss.</text>
+      </g>
+    </g>
+    <g transform="translate(0 585)">
+      <rect x="115" width="933" height="130" rx="19" fill="#fff"/>
+      <circle cx="62" cy="65" r="30" fill="#1c499f"/>
+      <text x="62" y="73" font-size="23" font-weight="700" fill="#fff" text-anchor="middle">04</text>
+      <text x="141" y="40" font-size="27" font-weight="700" letter-spacing="-.6">Test a change</text>
+      <text x="141" y="78" font-size="22" fill="#294d45">Compare old and new on the original problem,</text>
+      <text x="141" y="106" font-size="22" fill="#294d45">a fresh task and a success worth preserving.</text>
+      <rect x="704" y="16" width="326" height="98" rx="14" fill="#dfebff"/>
+      <text x="724" y="49" fill="#173e8c" font-size="16" font-weight="700" letter-spacing="1.1">YOU SEE</text>
+      <text x="724" y="82" fill="#173e8c" font-size="22" font-weight="700">Gains, costs and failures</text>
+    </g>
+    <g transform="translate(0 729)">
+      <rect x="115" width="933" height="130" rx="19" fill="#fff"/>
+      <circle cx="62" cy="65" r="30" fill="#1c499f"/>
+      <text x="62" y="73" font-size="23" font-weight="700" fill="#fff" text-anchor="middle">05</text>
+      <text x="141" y="40" font-size="27" font-weight="700" letter-spacing="-.6">Decide what to keep</text>
+      <text x="141" y="78" font-size="22" fill="#294d45">Adopt, refine or keep the original. Verify any</text>
+      <text x="141" y="106" font-size="22" fill="#294d45">change in use and keep a way to undo it.</text>
+      <rect x="704" y="16" width="326" height="98" rx="14" fill="#dfebff"/>
+      <text x="724" y="49" fill="#173e8c" font-size="16" font-weight="700" letter-spacing="1.1">YOU LEAVE WITH</text>
+      <text x="724" y="82" fill="#173e8c" font-size="22" font-weight="700">A decision and evidence</text>
+    </g>
+  </g>
+</svg>

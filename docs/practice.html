@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Practice round | Improve a skill</title>
+<style>
+body{margin:0 auto;max-width:1040px;padding:clamp(8px,2vw,28px);background:light-dark(#f9faf7,#121817);font:15px/1.5 system-ui,sans-serif;color:light-dark(#102f28,#e9f5ee)}
+header.intro{margin:4px 4px 20px;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline;justify-content:space-between}
+.intro h1{font-size:clamp(21px,4vw,30px);letter-spacing:-.9px;line-height:1.2;margin:0}
+.intro span{font-size:14px;font-weight:500}
+footer{font-size:13px;margin:14px 4px}
+button,summary{cursor:pointer}
+</style>
+</head>
+<body>
+<header class="intro"><h1>Try a blind review</h1><span>Fictional example · One question · Two sample judges</span></header>
+<noscript>Enable JavaScript in your browser to try the swipe cards.</noscript>
+<div id="practice-round">
+  <header class="w-head">
+    <svg width="36" height="36" aria-hidden="true" viewBox="0 0 36 36">
+      <rect width="36" height="36" rx="11" fill="currentColor"/>
+      <path d="M7 12l5.5 13 5.5-11 5.5 11 5.5-13" fill="none" stroke="var(--wl-paper)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <div class="w-brand"><span>Improve a skill</span><h2>Practice round</h2></div>
+    <button type="button" class="w-promptbtn" id="sw-prompt" aria-controls="sw-guide" aria-expanded="false">Practice prompt</button>
+    <div class="w-count" id="w-count" aria-live="polite"></div>
+  </header>
+  <div class="w-progress" role="progressbar" aria-label="Questions compared" aria-valuemin="0" aria-valuemax="1" aria-valuenow="0"><div class="w-track"></div></div>
+  <div id="w-live" class="w-hidden" aria-live="polite"></div>
+  <div id="w-message" role="alert"></div>
+  <section id="sw-guide" aria-label="Practice prompt" hidden><div class="w-spread"><h3>Practice prompt</h3><button type="button" class="w-button w-compact" id="sw-close">Close prompt</button></div><p>This is a fictional exercise. Both sample reviews are prewritten. No scores or comments leave this page.</p><div id="sw-guide-text">Review a beginner quiz about choosing a route. Learners should use a traveler's priorities to choose between options.
+
+Read the question before the answer. Can a beginner identify the goal from the words on the page? Then read the answer and explanation.
+
+Score clarity, usefulness, teaching and accuracy from 0 (poor) to 10 (excellent). Explain each score using the example. Leave accuracy unverified if the facts cannot be checked. Suggest one change if needed.</div></section>
+  <main id="w-body"></main>
+</div>
+<style>
+#practice-round{
+  container:review / inline-size;
+  --wl-base:light-dark(#f4f6f6,#181c20);
+  --wl-paper:light-dark(#fff,#21272c);
+  --wl-ink:light-dark(#172a2a,#f1f6f5);
+  --wl-label:light-dark(#516564,#b5c6c4);
+  --wl-line:light-dark(#dce4e1,#3a4748);
+  --wl-strongline:light-dark(#c9d5d2,#4f6263);
+  --wl-green:light-dark(#0b765d,#72dfbc);
+  --wl-mint:light-dark(#e3f6ed,#153e34);
+  --wl-red:light-dark(#ae402f,#ffad9e);
+  --wl-blush:light-dark(#fcece8,#4c302d);
+  --wl-amber:light-dark(#86500c,#ffd78e);
+  --wl-gold:light-dark(#fff4d9,#473a27);
+  --wl-hue:light-dark(#154e42,#9be4c8);
+  background:var(--wl-base);color:var(--wl-ink);border:1px solid var(--wl-line);border-radius:20px;
+  font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:0;overflow-wrap:anywhere
+}
+#practice-round * {box-sizing:border-box;min-width:0}
+#practice-round :is(p,h2,h3,blockquote) {margin:0;color:inherit;font-family:inherit;line-height:1.4}
+#practice-round :is(button,summary) {cursor:var(--cursor-interaction, pointer)}
+#practice-round :is(button,input,textarea) {font:inherit;color:inherit;letter-spacing:normal}
+#practice-round .w-hidden {position:absolute;height:1px;width:1px;overflow:hidden;clip-path:inset(50%)}
+#practice-round .w-head {display:flex;align-items:center;gap:11px;padding:16px 85px 13px 20px;flex-wrap:wrap;color:var(--wl-green)}
+#practice-round .w-brand {display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+#practice-round .w-brand span {font-size:16px;font-weight:700;letter-spacing:-.4px}
+#practice-round .w-brand h2 {font-size:16px;font-weight:500;color:var(--wl-ink);letter-spacing:-.25px}
+#practice-round .w-count {margin-left:auto;color:var(--wl-label);font-variant-numeric:tabular-nums;font-size:13px;font-weight:500}
+#practice-round .w-progress {background:var(--wl-line);height:3px}
+#practice-round .w-track {width:0;height:100%;background:var(--wl-green)}
+#practice-round #w-message:not(:empty) {padding:10px 18px;color:var(--wl-red)}
+#practice-round .w-panel {display:grid;grid-template-columns:minmax(0,51fr) minmax(0,49fr);gap:20px;padding:18px;align-items:start}
+#practice-round .w-sheet, #practice-round .w-score, #practice-round .w-comparison {background:var(--wl-paper);border:1px solid var(--wl-line);border-radius:15px;padding:16px}
+#practice-round .w-sheet {display:grid;gap:13px;padding:clamp(15px,2.1cqw,23px)}
+#practice-round .w-type {color:var(--wl-green);font-size:12px;font-weight:600;line-height:1.45}
+#practice-round .w-quote {padding:5px 0 5px 13px;border-left:3px solid var(--wl-strongline);font-size:16px;font-family:Georgia,serif;font-style:italic;line-height:1.43}
+#practice-round .w-question {font-size:19px;line-height:1.32;letter-spacing:-.32px;font-weight:620}
+#practice-round .w-options {display:grid;gap:6px}
+#practice-round .w-answer {display:flex;align-items:baseline;gap:9px;line-height:1.4;padding:10px 11px;background:var(--wl-base);border-radius:9px}
+#practice-round .w-answer.w-right {background:var(--wl-mint);color:var(--wl-hue)}
+#practice-round .w-key {font-size:12px;font-weight:650;flex:none;color:var(--wl-label)}
+#practice-round .w-tick {margin-left:auto;color:var(--wl-green);font-weight:700}
+#practice-round .w-brow {font-weight:600;color:var(--wl-green);font-size:13px}
+#practice-round .w-copy {line-height:1.5;font-size:14px}
+#practice-round .w-more {border-top:1px solid var(--wl-line);padding:9px 0 0}
+#practice-round .w-detail {display:grid;gap:10px;padding:10px 0 5px;line-height:1.5;font-size:13px}
+#practice-round a {color:var(--wl-green);text-decoration:underline;text-underline-offset:3px}
+#practice-round summary {font-size:13px;font-weight:550;color:var(--wl-label)}
+#practice-round .w-notes {display:grid;gap:10px}
+#practice-round .w-spread {display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px 10px}
+#practice-round .w-caption {font-size:13px;color:var(--wl-label);line-height:1.46}
+#practice-round .w-block h3 {font-size:19px;font-weight:650;letter-spacing:-.4px}
+#practice-round .w-align {display:flex;align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap}
+#practice-round .w-direction {color:var(--wl-green);font-size:13px;font-weight:600}
+#practice-round .w-direction b {font-size:17px;vertical-align:baseline}
+#practice-round .w-scorelist {display:grid;grid-template-columns:1fr;gap:10px;margin:10px 0 0}
+#practice-round .w-score {padding:13px 14px 12px;display:flex;flex-direction:column}
+#practice-round .w-factor {display:flex;align-items:center;gap:4px;justify-content:space-between;font-size:15px;font-weight:600;letter-spacing:-.2px}
+#practice-round .w-grade {display:inline-flex;gap:2px;align-items:baseline;font-size:15px;line-height:1.2;padding:4px 8px;border-radius:8px;background:var(--wl-gold);color:var(--wl-amber);font-variant-numeric:tabular-nums}
+#practice-round .w-grade small {font-size:11px;font-weight:500}
+#practice-round .w-grade[data-tier="strong"] {background:var(--wl-mint);color:var(--wl-green)}
+#practice-round .w-grade[data-tier="poor"] {background:var(--wl-blush);color:var(--wl-red)}
+#practice-round .w-grade[data-tier="empty"] {color:var(--wl-label);background:var(--wl-base);font-weight:500;font-size:12px;padding:5px 7px}
+#practice-round .w-hint {font-size:12px;color:var(--wl-label);line-height:1.35;margin:3px 0 2px}
+#practice-round .w-score .w-note {flex:1 0 auto}
+#practice-round .w-factor {min-height:27px}
+#practice-round .w-slider:before {pointer-events:none}
+#practice-round .w-slider input {position:relative;z-index:1}
+#practice-round .w-slider {position:relative;margin:0;display:block;isolation:isolate;--knob:var(--wl-label);--low:light-dark(#d7664e,#e98570);--high:light-dark(#0d9471,#50c99f)}
+#practice-round .w-slider[data-tier="poor"] {--knob:var(--wl-red)}
+#practice-round .w-slider[data-tier="mid"] {--knob:var(--wl-amber)}
+#practice-round .w-slider[data-tier="strong"] {--knob:var(--wl-green)}
+#practice-round .w-slider:before {content:"";position:absolute;left:8px;right:8px;top:calc(50% - 3px);height:6px;border-radius:6px;background:linear-gradient(90deg,var(--low),light-dark(#e0b660,#dbbd69) 45%,var(--high));z-index:-1}
+#practice-round .w-slider[data-tier="empty"]:before {opacity:.57}
+#practice-round .w-slider input {direction:ltr;cursor:var(--cursor-interaction, pointer);display:block;appearance:none;-webkit-appearance:none;width:100%;height:33px;margin:0;padding:0;background:transparent}
+#practice-round .w-slider input::-webkit-slider-runnable-track {height:6px;background:transparent}
+#practice-round .w-slider input::-webkit-slider-thumb {-webkit-appearance:none;appearance:none;width:18px;height:18px;background:var(--knob);border:3px solid var(--wl-paper);box-shadow:0 0 0 1.5px var(--knob),0 2px 4px #14272b24;border-radius:50%;margin-top:-6px}
+#practice-round .w-slider input::-moz-range-thumb {width:12px;height:12px;background:var(--knob);border:3px solid var(--wl-paper);border-radius:50%;box-shadow:0 0 0 1.5px var(--knob)}
+#practice-round .w-slider[data-tier="empty"] input::-webkit-slider-thumb {background:var(--wl-paper)}
+#practice-round .w-slider[data-tier="empty"] input::-moz-range-thumb {background:var(--wl-paper)}
+#practice-round .w-slider input:disabled {opacity:.45;cursor:default}
+#practice-round .w-ends {display:flex;align-items:center;justify-content:space-between;gap:5px;margin-top:-2px;font-size:12px;font-weight:600;font-variant-numeric:tabular-nums}
+#practice-round .w-ends span:first-child {color:var(--wl-red)}
+#practice-round .w-ends span:last-child {color:var(--wl-green)}
+#practice-round .w-ends b {color:var(--wl-label);font-size:14px;font-weight:500}
+#practice-round .w-note {display:block;width:100%;min-height:35px;field-sizing:content;resize:vertical;border:1px solid var(--wl-line);background:var(--wl-base);border-radius:8px;line-height:1.4;margin-top:9px;padding:7px 9px;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
+#practice-round .w-note::placeholder{color:var(--wl-label);opacity:.85}
+#practice-round .w-uncertain {display:flex;align-items:center;gap:7px;color:var(--wl-label);font-size:13px;cursor:var(--cursor-interaction, pointer)}
+#practice-round .w-uncertain input {width:16px;height:16px;accent-color:var(--wl-green);margin:0}
+#practice-round .w-bar {margin-top:12px;border-top:1px solid var(--wl-line);padding:14px 0 0;display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;align-items:center}
+#practice-round .w-button {border:1px solid var(--wl-strongline);background:var(--wl-paper);color:var(--wl-ink);border-radius:10px;padding:10px 13px;min-height:40px;line-height:1.3;font-size:14px;font-weight:550}
+#practice-round .w-primary {background:var(--wl-hue);border-color:var(--wl-hue);color:var(--wl-paper);padding-inline:18px;margin-left:auto}
+#practice-round .w-button:hover {filter:brightness(.96)}
+#practice-round .w-warning {color:var(--wl-red);font-size:13px}
+#practice-round .w-matrix {width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums;margin:13px 0 9px}
+#practice-round .w-matrix :is(th,td) {padding:8px 6px;text-align:center;border-bottom:1px solid var(--wl-line);line-height:1.35}
+#practice-round .w-matrix :is(th,td):first-child {text-align:left}
+#practice-round .w-matrix :is(th,td):nth-child(2) {font-weight:650;color:var(--wl-hue)}
+#practice-round .w-matrix th {font-weight:500}
+#practice-round .w-matrix thead th {color:var(--wl-label);font-size:13px}
+#practice-round .w-diff {background:var(--wl-gold)}
+#practice-round .w-reason {padding:10px 0;border-top:1px solid var(--wl-line);display:grid;gap:5px;font-size:14px;line-height:1.5}
+#practice-round .w-reading {display:grid;gap:10px;margin-top:13px}
+#practice-round .w-final {margin-top:14px}
+#practice-round .w-totals {font-weight:600}
+#practice-round .w-spaced {display:grid;gap:6px}
+#practice-round .w-record {display:grid;gap:12px;padding:20px}
+#practice-round .w-export {margin-top:10px}
+@container review (max-width:745px){
+  #practice-round .w-panel {grid-template-columns:minmax(0,1fr);gap:18px}
+  #practice-round .w-sheet {gap:12px}
+  #practice-round .w-count {margin-left:0}
+}
+@container review (max-width:540px){
+  #practice-round .w-head {padding:14px 46px 11px 14px;gap:6px 10px}
+  #practice-round .w-panel {padding:11px}
+  #practice-round .w-scorelist {grid-template-columns:1fr}
+  #practice-round .w-brand {display:grid;gap:0}
+  #practice-round .w-brand h2{font-size:14px}
+  #practice-round .w-count {margin-left:auto}
+  #practice-round .w-question {font-size:17px}
+  #practice-round .w-sheet, #practice-round .w-comparison {padding:13px}
+  #practice-round .w-matrix {font-size:12px}
+  #practice-round .w-matrix :is(th,td) {padding:8px 3px}
+  #practice-round .w-matrix thead th {font-size:12px}
+  #practice-round .w-bar {gap:10px}
+}
+@media (pointer:coarse){
+  #practice-round :is(summary,.w-uncertain,.w-button) {min-height:44px}
+  #practice-round summary {padding-block:9px}
+  #practice-round .w-slider input {height:44px}
+  #practice-round .w-note {min-height:44px;font-size:16px}
+}
+#practice-round .w-sheet {align-content:start}
+#practice-round .w-context {display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px}
+#practice-round .w-level {border-radius:7px;padding:3px 8px;color:var(--wl-hue);background:var(--wl-mint);font-weight:600;font-size:12px}
+#practice-round .w-location {display:grid;gap:5px}
+#practice-round .w-explain {margin-top:3px;padding:15px 0 0;border-top:1px solid var(--wl-line);display:grid;gap:7px}
+#practice-round .w-explain h3 {font-size:16px;font-weight:620;letter-spacing:-.2px}
+#practice-round .w-explain .w-copy {font-size:15px;line-height:1.53}
+#practice-round .w-picks {display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+#practice-round .w-pick {background:var(--wl-paper);padding:7px 11px;font-size:13px;min-height:34px;border:1px solid var(--wl-strongline);border-radius:9px;color:var(--wl-label)}
+#practice-round .w-pick[aria-pressed="true"] {color:var(--wl-paper);background:var(--wl-hue);border-color:var(--wl-hue);font-weight:550}
+#practice-round .w-wrap {display:grid;gap:12px}
+#practice-round .w-opt {font-size:12px;color:var(--wl-label);font-weight:400}
+#practice-round .w-grp {padding:3px 0}
+#practice-round .w-grp label,#practice-round .w-sub {font-size:14px;font-weight:600}
+#practice-round .w-reviewdetails {border-top:1px solid var(--wl-line);padding-top:12px}
+#practice-round .w-reviewdetails summary {color:var(--wl-ink);font-size:14px;font-weight:550}
+#practice-round .w-reviewdetails[open] summary {margin-bottom:10px}
+#practice-round .w-reviewdetails .w-score {margin:6px 0 10px}
+#practice-round .w-entry {display:grid;gap:6px}
+#practice-round .w-small-action {background:transparent;color:var(--wl-green);font-weight:550;border:none;text-decoration:underline;text-underline-offset:3px;padding:6px 0;font-size:13px}
+#practice-round .w-small-action[hidden] {display:none}
+#practice-round .w-quote {font-size:17px}
+#practice-round .w-prior {background:var(--wl-base);border-radius:10px;padding:12px;display:grid;gap:6px;font-size:13px}
+#practice-round .w-prior p {white-space:pre-wrap}
+#practice-round .w-evidence {margin-top:4px}
+#practice-round .w-jump {text-align:right}
+#practice-round .w-jump .w-button {width:100%}
+#practice-round .w-warning {margin:3px 0}
+#practice-round .w-help {margin-top:6px;font-size:12px;color:var(--wl-label)}
+#practice-round .w-bare {border:none;padding-top:0}
+#practice-round .w-ftr {display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+#practice-round .w-aux {font-size:13px;color:var(--wl-label)}
+#practice-round .w-aux strong {color:var(--wl-ink)}
+#practice-round .w-footstep {font-size:12px;color:var(--wl-green);font-weight:600;text-align:right;padding-top:3px}
+#practice-round .w-heading {display:grid;gap:6px}
+#practice-round .w-noanswer {font-size:13px;color:var(--wl-label)}
+#practice-round .w-label {font-weight:550}
+#practice-round .w-cut {margin:6px 0 0;border-top:1px solid var(--wl-line);padding-top:14px}
+#practice-round .w-copy {white-space:pre-wrap}
+#practice-round .w-primary:focus-visible,#practice-round .w-pick:focus-visible {outline:2px solid var(--wl-green);outline-offset:3px}
+@container review (max-width:745px) {
+  #practice-round .w-panel {gap:14px}
+  #practice-round .w-matrix {table-layout:fixed}
+  #practice-round .w-matrix tr>:first-child {width:34%}
+}
+@media(pointer:coarse){
+  #practice-round .w-pick, #practice-round .w-small-action {min-height:44px}
+}
+#practice-round {
+  --felt:light-dark(#eaf2ee,#172322);--pine:light-dark(#123d38,#c1f5df);
+  --deck-line:light-dark(#255049,#8caea6);--lift:light-dark(#17332b17,#0004);
+  --paper-mint:light-dark(#dcf8e7,#164434);--paper-violet:light-dark(#eee6ff,#3c3155);
+  --paper-yellow:light-dark(#fff1bc,#493720);--paper-blush:light-dark(#ffe2d9,#582e2b);
+  --paper-sky:light-dark(#d7ebff,#273f59);--accent-purple:light-dark(#695393,#debdff);
+  --art:light-dark(#173b37,#18352e);--honey:light-dark(#ffcf48,#ffdd79);
+  --glint:light-dark(#fffdf2,#fffced);--shimmer:light-dark(#82ddb3,#80dcb0);
+  --art-rose:light-dark(#f89c75,#fba482);--lilac:light-dark(#bba0ee,#c9a8fa);
+  --dots:light-dark(#d1dfd9,#283934);--wl-base:light-dark(#f3f6f4,#1a2423);
+  background:var(--felt);isolation:isolate;overflow:clip;
+}
+#practice-round .w-head{background:var(--wl-paper);padding-block:12px;gap:10px}
+#practice-round .w-brand span{font-size:17px;letter-spacing:-.7px}
+#practice-round .w-brand h2{font-size:15px;color:var(--wl-label)}
+#practice-round .w-progress{background:var(--wl-line)}
+#practice-round .w-panel{background:radial-gradient(var(--dots) .85px,transparent 1px) 0 0/13px 13px;padding:20px;gap:22px}
+#practice-round .w-sheet{box-shadow:0 3px 0 var(--lift);border-radius:18px}
+#practice-round .w-question{font-size:20px;line-height:1.33;font-weight:640}
+#practice-round .w-answer{padding-block:11px}
+#practice-round .w-key{font-weight:650;font-size:11px;align-self:center}
+#practice-round .w-block{container:hand / inline-size}
+#practice-round .w-deck{
+  position:relative;margin:9px 12px 19px;isolation:isolate;
+  --front:var(--paper-mint);--second:var(--paper-violet);--last:var(--paper-yellow)
+}
+#practice-round .w-deck[data-step="1"]{--front:var(--paper-violet);--second:var(--paper-yellow);--last:var(--paper-mint)}
+#practice-round .w-deck[data-step="2"]{--front:var(--paper-yellow);--second:var(--paper-mint);--last:var(--paper-violet)}
+#practice-round .w-deck:before,#practice-round .w-deck:after{
+  content:"";position:absolute;border:1.6px solid var(--deck-line);border-radius:20px;inset:2px;
+  background:var(--last);transform:rotate(3.6deg) translate(3px,2px);z-index:-2
+}
+#practice-round .w-deck:after{background:var(--second);transform:rotate(-2.8deg) translate(-3px,3px);z-index:-1}
+#practice-round .w-face{
+  display:grid;grid-template-rows:auto 1fr auto;align-items:center;gap:8px;
+  padding:14px 17px 13px;min-height:248px;position:relative;
+  cursor:grab;touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none;
+  border-radius:19px;border:1.7px solid var(--deck-line);box-shadow:0 3px 0 var(--deck-line),0 5px 8px var(--lift);
+  background:var(--front);color:var(--pine);transform-origin:center 90%;
+  transition:transform .23s cubic-bezier(.22,1.4,.4,1),background-color .15s
+}
+#practice-round .w-face:focus-within{outline:3px solid var(--accent-purple);outline-offset:3px}
+#practice-round .w-face.w-dragging {transition:none;cursor:grabbing}
+#practice-round .w-face[data-preview=low]{background:var(--paper-blush)}
+#practice-round .w-face[data-preview=high]{background:var(--paper-mint)}
+#practice-round .w-face[data-preview=mid]{background:var(--paper-yellow)}
+#practice-round .w-face .w-hidden {top:50%;left:50%;pointer-events:none}
+#practice-round .w-overline{display:flex;align-items:center;gap:6px;justify-content:space-between;line-height:1}
+#practice-round .w-overline strong{font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase}
+#practice-round .w-dots {display:flex;gap:5px;align-items:center;font-variant-numeric:tabular-nums;font-size:12px;font-weight:620}
+#practice-round .w-dots i{display:block;width:7px;height:7px;opacity:.23;border-radius:4px;background:currentColor}
+#practice-round .w-dots i[data-active]{width:17px;opacity:1}
+#practice-round .w-dots i[data-done]{opacity:.75}
+#practice-round .w-centerface{text-align:center;display:grid;justify-items:center;gap:4px;padding:0 0 6px}
+#practice-round .w-centerface h3{font-size:clamp(19px,6cqw,25px);line-height:1.14;letter-spacing:-.65px;max-width:18em;text-wrap:balance;color:var(--pine);font-weight:700}
+#practice-round .w-character {position:relative;display:grid;place-items:center;width:100%;height:105px;pointer-events:none}
+#practice-round .w-character svg {height:100%;width:145px;max-width:100%;overflow:visible;transform:rotate(-5deg)}
+#practice-round .w-character svg,#practice-round .w-big {grid-area:1/1}
+#practice-round .w-character .w-big{font-variant-numeric:tabular-nums;align-items:baseline;justify-content:center;display:none;font-size:76px;font-weight:800;letter-spacing:-4px;line-height:1}
+#practice-round .w-character .w-big small{font-size:22px;letter-spacing:-1px;font-weight:630;opacity:.75;margin-left:5px}
+#practice-round .w-face[data-preview] .w-big{display:flex}
+#practice-round .w-face[data-preview] svg{visibility:hidden}
+#practice-round .w-face[data-preview=low] .w-big{color:var(--wl-red)}
+#practice-round .w-face[data-preview=high] .w-big{color:var(--wl-green)}
+#practice-round .w-facefoot{display:flex;align-items:center;justify-content:space-between;font-size:13px;font-weight:620;gap:5px}
+#practice-round .w-facefoot span:nth-child(1){color:var(--wl-red)}
+#practice-round .w-facefoot span:nth-child(3){color:var(--wl-green)}
+#practice-round .w-facefoot span:nth-child(2){font-size:12px;font-weight:550}
+#practice-round .w-rail{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:4px}
+#practice-round .w-unit{background:var(--wl-paper);color:var(--wl-ink);border:1px solid var(--wl-strongline);line-height:1;font-size:14px;font-weight:620;font-variant-numeric:tabular-nums;border-radius:10px;height:37px;padding:0;box-shadow:0 2px 0 var(--wl-strongline);transition:transform .1s,color .1s}
+#practice-round .w-unit:nth-child(-n+4){color:var(--wl-red)}
+#practice-round .w-unit:nth-child(n+9){color:var(--wl-green)}
+#practice-round .w-unit[aria-pressed=true]{border-color:var(--pine);background:var(--pine);color:var(--wl-paper);box-shadow:none;transform:translateY(1px)}
+#practice-round .w-unit[data-hot]{transform:translateY(-4px);background:var(--pine);color:var(--wl-paper);box-shadow:0 3px 0 var(--wl-green)}
+@media (hover:hover){
+  #practice-round .w-unit:hover{transform:translateY(-2px);border-color:var(--wl-green)}
+}
+#practice-round .w-instruction{margin:8px 0 9px;font-weight:520;font-size:13px;line-height:1.35;text-align:center;color:var(--wl-label)}
+#practice-round .w-decknote{margin-top:13px}
+#practice-round .w-decknote textarea{background:var(--wl-paper);padding:9px 11px;border-color:var(--wl-strongline);margin-top:0}
+#practice-round .w-tools{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-top:12px}
+#practice-round .w-compact {padding:7px 12px;font-size:13px;min-height:36px}
+#practice-round .w-exact {font-size:12px;color:var(--wl-label)}
+#practice-round .w-tools button[hidden]{display:none}
+#practice-round .w-tally {display:grid;gap:7px}
+#practice-round .w-tallyrow{display:flex;align-items:center;gap:10px;color:var(--wl-ink);font-weight:550}
+#practice-round .w-tallyrow .w-grade{margin-left:auto}
+#practice-round .w-revise {display:grid;gap:3px}
+#practice-round .w-revise textarea{background:var(--wl-base);margin:0 0 2px}
+#practice-round .w-number{font-size:12px;color:var(--wl-green);font-weight:600}
+#practice-round .w-cancel{margin-right:auto}
+#practice-round .w-burst {transform-origin:50% 60%;animation:w-rock .54s cubic-bezier(.2,.85,.45,1.1) 1}
+@keyframes w-rock {from{transform:translateY(7px) rotate(-12deg)} 55%{transform:translateY(-3px) rotate(7deg)} to{transform:translateY(0) rotate(0deg)}}
+@container review (max-width:745px){
+  #practice-round .w-panel{gap:14px;padding:13px}
+  #practice-round .w-sheet{padding:15px;gap:10px}
+  #practice-round .w-question{font-size:17px}
+  #practice-round .w-answer{padding:8px 10px}
+  #practice-round .w-face{min-height:205px}
+  #practice-round .w-character{height:84px}
+  #practice-round .w-character svg{width:112px}
+  #practice-round .w-block{width:100%;max-width:550px;margin-inline:auto}
+  #practice-round .w-centerface h3{font-size:21px}
+}
+@container hand (max-width:365px){
+  #practice-round .w-face{padding:12px;gap:6px}
+  #practice-round .w-rail{gap:2px}
+  #practice-round .w-unit{font-size:13px;border-radius:7px}
+  #practice-round .w-facefoot{font-size:12px}
+  #practice-round .w-facefoot span:nth-child(2){font-size:11px}
+  #practice-round .w-centerface h3{font-size:19px}
+  #practice-round .w-instruction{font-size:12px}
+}
+@media (pointer:coarse){
+  #practice-round .w-unit,#practice-round .w-compact{min-height:44px}
+}
+@media (prefers-reduced-motion:reduce) {
+  #practice-round .w-burst{animation:none}
+  #practice-round .w-unit,#practice-round .w-face{transition:none}
+}
+#practice-round{
+  --wl-line:light-dark(#cddad5,#465e5b);--wl-strongline:light-dark(#a5bcb6,#79928c);
+  --wl-label:light-dark(#405654,#cbdad8);--wl-green:light-dark(#03664f,#8bf1c8);--wl-red:light-dark(#a73021,#ffbaad);
+  --wl-gold:light-dark(#fff0c2,#493a16);--wl-amber:light-dark(#734000,#ffe194);
+  --amber-edge:light-dark(#c27807,#f7c55c);--purp:light-dark(#6835b1,#d3b1ff);--purpbg:light-dark(#f3ebff,#33294d);
+  --blue:light-dark(#174fb8,#a8cbff);--bluebg:light-dark(#e7f0ff,#1e3455);--mintbg:light-dark(#daf5eb,#163c34);
+  --deepteal:light-dark(#006451,#81edd2);--tone:var(--deepteal);--tint:var(--mintbg);
+  --felt:light-dark(#e0ede6,#12201e);--dots:light-dark(#c3d8cb,#344641);--wl-ink:light-dark(#0c2924,#f1fcf9);
+}
+#practice-round .w-promptbtn{font-size:13px;font-weight:620;border:1px solid var(--wl-strongline);border-radius:9px;color:var(--pine);background:var(--mintbg);padding:7px 12px}
+#practice-round .w-promptbtn[aria-expanded=true]{background:var(--pine);color:var(--wl-paper)}
+#practice-round #sw-guide{background:var(--wl-paper);padding:18px 20px;border-bottom:1px solid var(--wl-strongline)}
+#practice-round #sw-guide p{font-size:14px;color:var(--wl-label);margin:10px 0}
+#practice-round #sw-guide-text{white-space:pre-wrap;font-size:14px;line-height:1.6;background:var(--wl-base);padding:14px;border-radius:13px}
+#practice-round .w-results{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;padding:14px}
+#practice-round .w-results .w-sheet,#practice-round .w-results .w-comparison{padding:16px;container:compare / inline-size;border-radius:16px}
+#practice-round .w-results .w-sheet{gap:12px}
+#practice-round .w-results h3{font-size:21px;letter-spacing:-.55px;font-weight:660;line-height:1.25}
+#practice-round .sw-c0{--tone:var(--deepteal);--tint:var(--mintbg)}
+#practice-round .sw-c1{--tone:var(--purp);--tint:var(--purpbg)}
+#practice-round .sw-c2{--tone:var(--blue);--tint:var(--bluebg)}
+#practice-round .sw-out{color:var(--wl-label);font-size:13px;font-weight:600}
+#practice-round .sw-main{display:grid;gap:3px;padding:12px 14px;border-radius:12px;background:var(--wl-gold);color:var(--wl-amber);font-size:14px}
+#practice-round .sw-main strong{font-size:16px;font-weight:680;letter-spacing:-.2px}
+#practice-round .sw-agree{background:var(--mintbg);color:var(--deepteal)}
+#practice-round .sw-grid{display:grid;width:100%;grid-template-columns:minmax(0,1.2fr) repeat(3,minmax(0,1fr));align-items:center;gap:6px;font-size:14px;text-align:center;padding:7px 6px}
+#practice-round .sw-headrow{padding-block:1px 5px}
+#practice-round .sw-chip{font-weight:630;color:var(--wl-paper);background:var(--tone);padding:7px 2px;border-radius:9px}
+#practice-round .sw-how{font-size:12px;font-weight:570;text-align:left;color:var(--wl-label)}
+#practice-round .sw-criterion{background:var(--wl-paper);border:0;border-bottom:1px solid var(--wl-line);padding-block:10px;line-height:1.15}
+#practice-round .sw-criterion.sw-largest{background:var(--wl-gold);border-radius:9px}
+#practice-round .sw-criterion[aria-pressed=true]{border-radius:10px;outline:2px solid var(--pine);outline-offset:-2px}
+#practice-round .sw-criterion[aria-pressed=true].sw-largest{outline-color:var(--amber-edge)}
+#practice-round .sw-criterion:focus-visible{outline:3px solid var(--blue);outline-offset:1px}
+#practice-round .sw-criterion:hover .sw-read{text-decoration-thickness:2px}
+#practice-round .sw-rowhead{display:grid;align-items:start;gap:6px;text-align:left;font-size:14px;padding-left:3px}
+#practice-round .sw-read{color:var(--wl-label);font-size:12px;text-decoration:underline;text-underline-offset:2px}
+#practice-round .sw-cell{display:grid;color:var(--tone);font-variant-numeric:tabular-nums;gap:5px;text-align:center;padding-inline:5px}
+#practice-round .sw-cell b{font-size:23px;font-weight:700;letter-spacing:-.4px}
+#practice-round .sw-meter{display:block;height:5px;border-radius:4px;background:color-mix(in srgb,var(--tone) 15%,transparent)}
+#practice-round .sw-meter i{display:block;border-radius:inherit;height:100%;background:var(--tone)}
+#practice-round .sw-sub{font-size:12px;font-weight:570;min-height:14px}
+#practice-round .sw-blank{font-size:12px;font-weight:500;color:var(--wl-label)}
+#practice-round .sw-brief{background:var(--wl-base);padding:12px;border-radius:10px;font-size:13px}
+#practice-round .sw-brief p{color:var(--wl-label);margin-top:4px}
+#practice-round .sw-detail{display:grid;gap:11px}
+#practice-round .sw-reason{display:grid;gap:6px;padding:12px 14px;border-radius:12px;background:var(--tint);font-size:14px}
+#practice-round .sw-reason .w-spread{color:var(--tone);font-size:14px;font-weight:600}
+#practice-round .sw-reason strong{font-size:15px;font-weight:660}
+#practice-round .sw-reason p{white-space:pre-wrap;line-height:1.48}
+#practice-round .sw-reason .w-more{border:none;padding-top:1px}
+#practice-round .sw-reason summary{color:var(--tone);font-weight:570}
+#practice-round .sw-after{display:grid;gap:3px}
+#practice-round .sw-after span{font-size:12px;color:var(--wl-label)}
+#practice-round .sw-comment{margin-bottom:8px}
+#practice-round .sw-comment .w-note{border-color:var(--wl-strongline);background:var(--wl-paper)}
+@container review (max-width:805px){
+ #practice-round .w-results{grid-template-columns:minmax(0,1fr);padding:12px}
+ #practice-round .w-results .w-block{max-width:none}
+}
+@container review (max-width:560px){
+ #practice-round .w-head{padding-right:60px;gap:6px 10px}
+ #practice-round .w-head .w-count{margin-left:0}
+ #practice-round .w-results{padding:9px}
+ #practice-round .w-results .w-sheet,#practice-round .w-results .w-comparison{padding:12px}
+}
+@container compare (max-width:378px){
+ #practice-round .sw-grid{font-size:12px;padding-inline:3px;gap:2px;grid-template-columns:minmax(0,1.34fr) repeat(3,minmax(0,1fr))}
+ #practice-round .sw-rowhead{font-size:12px}
+ #practice-round .sw-how,#practice-round .sw-read,#practice-round .sw-sub,#practice-round .sw-blank{font-size:11px}
+ #practice-round .sw-cell{padding-inline:2px}
+ #practice-round .sw-cell b{font-size:20px}
+}
+@media(pointer:coarse){#practice-round .w-promptbtn{min-height:44px}}
+</style>
+<script type="application/json" id="w-review-data">[{"id":"trip","course":"Choosing a route","context":{"level":"Beginner","unit":"Travel planning","ui":1,"li":1,"lesson":"Time and cost","pos":1,"count":1,"previous":"","upcoming":""},"card":{"t":"mc","p":"Route A takes 12 minutes and costs $4. Route B takes 20 minutes and costs $2. Which route is better?","o":["Route A","Route B","Both are equally good"],"a":0,"x":"Route A is eight minutes faster. If the goal is to get there as soon as possible, choose Route A."},"judges":[{"s":[3,9,5,10],"reason":"The question never says what matters most. A traveler trying to save money could reasonably choose Route B.","evidence":"20 minus 12 equals 8. The key and explanation assume that shorter travel time is the goal.","fix":"Ask which route takes less time.","why":["The word “better” gives no priority. A is faster, but B costs less.","Travelers often have to weigh a faster arrival against a lower fare.","The explanation introduces the missing priority. It leaves out why someone might choose B.","The eight-minute difference is correct. I counted the missing priority under clarity."]},{"s":[7,8,8,8],"reason":"I assumed the traveler wanted a faster trip. The answer follows if that is the goal, but it could have been clearer.","evidence":"A takes 12 minutes and B takes 20. The question also gives the cost of each trip.","fix":"State the goal before presenting the choices.","why":["I inferred that time mattered most. That made the question easy to answer for me, but the prompt leaves room for another goal.","Comparing travel times is useful. The question could do more with the prices.","The word “if” makes the condition explicit and the calculation is easy to follow.","The time comparison is correct. The answer key treats a conditional choice as the only right answer."]}],"sources":[]}]</script>
+<script>
+(()=>{
+  const root=document.getElementById('practice-round')
+  const get=selector=>root.querySelector(selector)
+  const body=get('#w-body')
+  const data=JSON.parse(document.getElementById('w-review-data').textContent)
+  const version='quiz-practice-v1'
+  const factors=['Clarity','Usefulness','Teaching','Accuracy']
+  const hints=['Did you know what the question was asking?','Is this worth learning for this course?','Does the explanation help you understand why?','Do the answer and explanation match the evidence?']
+  const fitChoices=['Too easy','About right','Too hard','Can’t tell']
+  const foundChoices=['Both','Judge 1 only','Judge 2 only','Neither','No concern']
+  const clean=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+  const detail=(name,inside)=>'<details class="w-more"><summary>'+clean(name)+'</summary><div class="w-detail">'+inside+'</div></details>'
+  const scoreOK=v=>Number.isInteger(v)&&v>=0&&v<=10
+  const complete=(r,n=3)=>r.s.slice(0,n).every(scoreOK)
+  const fresh=()=>({s:[null,null,null,null],c:['','','',''],gaps:['','','',''],selected:0,stage:0,g:'',fit:'',caught:'',n:'',accuracyOpen:false})
+  const first=fresh()
+  let state={i:0,rows:[first]}
+  const current=()=>state.rows[state.i]
+  const msg=t=>get('#w-message').textContent=t
+  let wrote='',timer
+  function snapshot(){
+    const r=current()
+    const modelContent={version,scale:'0 to 10',number:state.i+1,question:data[state.i].id,criteria:factors,scores:r.s,comments:r.c,differenceNotes:r.gaps,general:r.g,difficulty:r.fit,compared:r.stage===4,caughtConcern:r.caught,decision:r.n}
+    const history=state.rows.map((row,j)=>j===state.i?null:row)
+    return {modelContent,privateContent:{history,editing,selected:r.selected,stage:r.stage,accuracyOpen:r.accuracyOpen}}
+  }
+  function save(){
+    clearTimeout(timer)
+    const next=snapshot()
+    wrote=JSON.stringify(next)
+    if(new TextEncoder().encode(wrote).length>16000){
+      msg('Your notes are too long to save together. Copy your review before leaving.')
+      return
+    }
+    msg('')
+    try{sessionStorage.setItem(version,wrote)}catch{msg('This browser keeps changes only while the page is open.')}
+  }
+  function restore(raw){
+    if(!raw||JSON.stringify(raw)===wrote)return
+    const m=raw.modelContent,p=raw.privateContent,h=p?.history
+    if(!m||m.version!==version||!Array.isArray(h)||h.length>data.length||!Number.isInteger(m.number)||m.number<1||m.number>h.length||m.question!==data[m.number-1].id)return
+    const arr=h.map((a,j)=>j===m.number-1?{s:m.scores,c:m.comments,gaps:m.differenceNotes,selected:p.selected,stage:p.stage,g:m.general,fit:m.difficulty,caught:m.caughtConcern,n:m.decision,accuracyOpen:p.accuracyOpen}:a)
+    if(!arr.every((a,j)=>a&&Array.isArray(a.s)&&a.s.length===4&&a.s.every(v=>v===null||scoreOK(v))&&Array.isArray(a.c)&&a.c.length===4&&a.c.every(c=>typeof c==='string')&&Array.isArray(a.gaps)&&a.gaps.length===4&&a.gaps.every(c=>typeof c==='string')&&[0,1,2,3].includes(a.selected)&&typeof a.n==='string'&&typeof a.g==='string'&&typeof a.accuracyOpen==='boolean'&&['',...fitChoices].includes(a.fit)&&['',...foundChoices].includes(a.caught)&&[0,1,2,3,4].includes(a.stage)&&complete(a,Math.min(a.stage,3))&&(a.stage===4||j===arr.length-1)))return
+    const next={i:m.number-1,rows:arr}
+    if(JSON.stringify(next)===JSON.stringify(state))return
+    state=JSON.parse(JSON.stringify(next));editing=!!p.editing&&current().stage<3&&complete(current());last=null;draw()
+  }
+  function location(d){
+    const x=d.context
+    return '<div class="w-location"><div class="w-context"><span class="w-level">'+clean(x.level)+'</span><span class="w-type">'+clean(d.course)+'</span></div><div class="w-caption">'+clean(x.unit)+' · '+clean(x.lesson)+'</div></div>'
+  }
+  function context(d){
+    const x=d.context
+    return detail('Where this appears in the course','<div>Unit '+x.ui+' · Lesson '+x.li+' · Question '+x.pos+' of '+x.count+'</div>'+
+     (x.previous?'<div>Previous lesson · '+clean(x.previous)+'</div>':'')+
+     '<div><b>Current lesson · '+clean(x.lesson)+'</b></div>'+
+     (x.upcoming?'<div>Next lesson · '+clean(x.upcoming)+'</div>':''))
+  }
+  function displayCard(d,shown){
+    const c=d.card,opt=c.choice||c
+    let html=location(d)
+    if(c.news)html+='<div class="w-quote">'+clean(c.news.d)+' · '+clean(c.news.h)+'</div>'
+    if(c.q)html+='<blockquote class="w-quote">'+clean(c.q)+'</blockquote>'
+    html+='<h3 class="w-question">'+clean(c.p)+'</h3>'
+    const pick=(label,text,right=false)=>'<div class="w-answer'+(right?' w-right':'')+'"><span class="w-key">'+clean(label)+'</span><div>'+clean(text)+'</div>'+(right?'<span class="w-tick"><span aria-hidden="true">✓</span><span class="w-hidden">Correct choice</span></span>':'')+'</div>'
+    const choices=()=>'<div class="w-options">'+opt.o.map((t,i)=>pick('ABCDEF'[i],t,shown&&i===opt.a)).join('')+'</div>'
+    if(c.t==='mc')html+=choices()
+    if(c.t==='recall')html+=shown?'<div class="w-spaced"><div class="w-brow">Model answer'+(c.open?' · Examples':'')+'</div><div class="w-copy">'+clean(c.answer)+'</div></div>':'<div class="w-noanswer">Short answer</div>'
+    if(c.pairs)html+=shown?'<div class="w-spaced"><div class="w-brow">Correct pairs</div><div class="w-options">'+c.pairs.map(([k,v],i)=>pick(i+1,k+' → '+v)).join('')+'</div></div>':'<div class="w-options">'+c.pairs.map(([k],i)=>pick(i+1,k)).join('')+'</div><div class="w-brow">Match with</div><div class="w-options">'+c.pairs.map((_,i)=>pick('ABCDEFG'[i],c.pairs[(c.pairs.length-i+1)%c.pairs.length][1])).join('')+'</div>'
+    if(c.items){
+      const order=shown?c.items:[...c.items.filter((_,i)=>i%2),...c.items.filter((_,i)=>!(i%2))]
+      html+='<div class="w-spaced"><div class="w-brow">'+(shown?'Correct sequence':'Steps to arrange')+'</div><div class="w-options">'+order.map((t,i)=>pick(shown?i+1:'•',t)).join('')+'</div></div>'
+    }
+    if(shown){
+      html+='<div class="w-explain"><h3>Explanation</h3><div class="w-copy">'+clean(c.x)+'</div></div>'
+      let extras=''
+      if(c.choice)extras+='<div><b>Choice version</b> · '+clean(c.choice.p)+'</div>'+choices()
+      if(c.keys?.length)extras+='<div><b>Accepted terms</b> · '+c.keys.map(clean).join(' · ')+'</div>'
+      if(opt.ow)extras+=opt.ow.map((t,i)=>t?'<div><b>'+('ABCDEF'[i])+'</b> · '+clean(t)+'</div>':'').join('')
+      if(extras)html+=detail('Answer key and feedback',extras)
+    }
+    html+=context(d)
+    return html
+  }
+  const back=()=>state.i?'<button type="button" class="w-button" id="w-back">← Previous</button>':''
+  const optional='<span class="w-opt">Optional</span>'
+  function score(r,i){
+    const name=factors[i],number=r.s[i]??5
+    return '<div class="w-score">'+
+      '<div class="w-factor"><label for="w-range'+i+'">'+name+'</label><output id="w-value'+i+'" for="w-range'+i+'"></output></div>'+
+      '<div class="w-hint" id="w-hint'+i+'">'+hints[i]+'</div>'+
+      '<div class="w-slider"><input id="w-range'+i+'" type="range" min="0" max="10" step="1" aria-describedby="w-hint'+i+' w-ends'+i+'" value="'+number+'"></div>'+
+      '<div class="w-ends" id="w-ends'+i+'"><span>0 · Poor</span><b aria-hidden="true">→</b><span>10 · Excellent</span></div>'+
+      '<label class="w-hidden" for="w-c'+i+'">'+name+' comment</label>'+
+      '<textarea class="w-note" autocomplete="off" id="w-c'+i+'" rows="1" maxlength="440" placeholder="Add a note…">'+clean(r.c[i])+'</textarea>'+
+      (i===3?'<div><button type="button" class="w-small-action" id="w-clear" hidden>Clear accuracy score</button></div>':'')+'</div>'
+  }
+  function picks(label,key,choices,selected){
+    return '<div class="w-grp"><div class="w-spread"><span class="w-sub" id="w-'+key+'">'+clean(label)+'</span>'+optional+'</div><div class="w-picks" role="group" aria-labelledby="w-'+key+'">'+choices.map((choice,i)=>'<button class="w-pick" data-'+key+'="'+i+'" type="button" aria-pressed="'+(selected===choice)+'">'+clean(choice)+'</button>').join('')+'</div></div>'
+  }
+  const questions=['Is the question clear?','Is this worth learning?','Does the explanation teach you why?']
+  const handLabel=['Clarity','Usefulness','Teaching']
+  const reduce=()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  let editing=false,last=null,wheelLock=0
+  function buddy(i){
+    const eye='<g fill="var(--art)" stroke="none"><ellipse cx="61" cy="51" rx="3.5" ry="6.8"/><ellipse cx="83" cy="51" rx="3.5" ry="6.8"/><circle cx="62" cy="48" r="1.3" fill="var(--glint)"/><circle cx="84" cy="48" r="1.3" fill="var(--glint)"/></g>'
+    const details=[
+      '<g fill="var(--glint)" stroke-width="2.8"><circle cx="59" cy="51" r="11.5"/><circle cx="85" cy="51" r="11.5"/></g><path d="M70 50q2-3 4 0M48 48l-5-3m53 3 5-3" fill="none"/>',
+      '<path fill="var(--lilac)" d="M39 70q16-4 33 7 16-11 33-7v23q-15-3-33 7-16-10-33-7z"/><path d="M72 77v23M46 77l17 4M46 84l12 3M98 77l-17 4M98 84l-12 3" fill="none" stroke-width="1.7"/>',
+      '<path fill="var(--art)" d="M54 19h36v14q-18 6-36 0z"/><path fill="var(--lilac)" d="M34 15 70 4l39 11-37 12z"/><path fill="none" d="M70 15h33v17"/><circle cx="103" cy="35" r="3.5" fill="var(--art-rose)"/>'
+    ][i]
+    return `<svg aria-hidden="true" viewBox="0 0 144 108" fill="none" stroke="var(--art)" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
+      <ellipse cx="72" cy="99" rx="35" ry="4.5" fill="var(--lift)" stroke="none"/>
+      <g class="w-burst">
+       <path d="M61 78q0 12-10 15l-6-2M84 79q0 9 10 13l7-3" stroke-width="3.5"/>
+       <path d="M39 57Q25 65 24 78m-3-4 3 5 5-5M104 56q12 2 16-11m-4-2 4 3 5-2" stroke-width="3"/>
+       <path d="M57 24q1-13 13-10 8-12 18 3 15-4 17 12 15 4 8 18 12 11 0 20 3 14-13 14-7 14-19 6-12 12-22 0-15 6-19-8-16-2-12-16-13-11 0-21-4-14 10-15 2-14 19-3Z" fill="var(--honey)"/>
+       <path d="M36 59q2 13 10 13 5 12 17 8 9 8 16 0 10 5 15-3" stroke="var(--art-rose)" stroke-width="3.8"/>
+       <path d="M44 33q3-6 8-5" stroke="var(--glint)" stroke-width="3.8"/>
+       <g fill="var(--art-rose)" stroke="none"><ellipse cx="46" cy="63" rx="6" ry="3.1"/><ellipse cx="98" cy="63" rx="6" ry="3.1"/></g>
+       ${details}${eye}
+       <path d="M66 63q6 7 12 0"/>
+       <path fill="var(--glint)" stroke-width="2" d="m15 19 2 8 7 3-7 2-2 8-3-8-7-2 7-3z"/>
+       <path fill="var(--shimmer)" stroke-width="2" d="m126 62 3 10 8 3-8 3-3 9-3-9-8-3 8-3z"/>
+       <path d="m119 24 6-6m-2 14 10-3" stroke-width="2.7"/>
+      </g></svg>`
+  }
+  function deck(r){
+    const i=r.stage,v=r.s[i],known=scoreOK(v)
+    const ticks=Array.from({length:11},(_,n)=>'<button type="button" class="w-unit" aria-label="'+handLabel[i]+' '+n+' out of 10" data-tap="'+n+'" aria-pressed="'+(n===v)+'">'+n+'</button>').join('')
+    const prev=editing?'<button class="w-button w-compact" id="sw-cancel" type="button">Cancel edit</button>':i?'<button class="w-button w-compact" id="sw-undo" type="button">↶ '+(last&&last.i===i-1?'Undo':'Back')+'</button>':back()
+    return `<div class="w-deck" data-step="${i}">
+      <div class="w-face" id="sw-card">
+        <input type="range" class="w-hidden" min="0" max="10" step="1" value="${v??5}" aria-label="${handLabel[i]} out of 10" aria-describedby="sw-tip" id="sw-nav"/>
+        <div class="w-overline"><strong>${handLabel[i]}</strong><span class="w-dots"><span class="w-hidden">Card </span>${i+1} / 3 &nbsp;${[0,1,2].map(n=>'<i '+(n===i?'data-active':n<i?'data-done':'')+'></i>').join('')}</span></div>
+        <div class="w-centerface">
+          <div class="w-character">${buddy(i)}<div class="w-big"><span id="sw-large"></span><small>/10</small></div></div>
+          <h3>${questions[i]}</h3>
+        </div>
+        <div class="w-facefoot"><span>← Poor</span><span id="sw-mode">Swipe to score</span><span>Excellent →</span></div>
+      </div>
+    </div>
+    <div class="w-instruction" id="sw-tip">Drag farther for a stronger vote, or tap a score</div>
+    <div class="w-rail" role="group" aria-label="Choose a score out of ten">${ticks}</div>
+    <div class="w-decknote"><label class="w-hidden" for="sw-comment">${handLabel[i]} comment</label><textarea id="sw-comment" rows="1" class="w-note" maxlength="440" placeholder="Add a note…">${clean(r.c[i])}</textarea></div>
+    <div class="w-tools">${prev}<span class="w-exact" id="sw-keys">${!known?'← → to choose · Enter to save':''}</span>
+      <button type="button" id="sw-save" class="w-button w-primary w-compact" ${known?'':'hidden'}>${known?'Keep '+v+'/10 →':'Save →'}</button>
+    </div>`
+  }
+  function wrapUp(d,r){
+    let rows=r.s.slice(0,3).map((v,i)=>`<div class="w-revise">
+      <div class="w-tallyrow"><label for="sw-note${i}">${factors[i]}</label>
+      <span class="w-grade" data-tier="${v<4?'poor':v>=8?'strong':'mid'}">${v}<small>/10</small></span>
+      <button class="w-small-action" type="button" aria-label="Edit ${factors[i]} score" data-revise="${i}">Edit</button></div>
+      <textarea class="w-note" rows="1" maxlength="440" id="sw-note${i}" placeholder="Add a note…">${clean(r.c[i])}</textarea>
+      </div>`).join('')
+    return '<div class="w-spread"><h3>Your scores</h3><span class="w-number">3 of 3</span></div><div class="w-tally">'+rows+'</div>'+
+      '<div class="w-wrap w-cut">'+picks('Difficulty for this '+d.context.level.toLowerCase()+' lesson','fit',fitChoices,r.fit)+
+      '<details class="w-reviewdetails" id="w-accuracy" '+(r.accuracyOpen?'open':'')+'><summary>Accuracy <span class="w-opt" id="w-optional"></span></summary>'+''+score(r,3)+'</details>'+
+      '<div class="w-grp"><div class="w-spread"><label for="w-general">General thoughts</label>'+optional+'</div><textarea class="w-note" rows="2" id="w-general" maxlength="540" placeholder="What would you change or keep?">'+clean(r.g)+'</textarea></div></div>'+
+      '<div class="w-bar">'+back()+'<button type="button" class="w-button w-primary" id="w-next">Reveal judges’ scores →</button></div>'
+  }
+  const promptBtn=get('#sw-prompt')
+  function toggleGuide(open){
+    get('#sw-guide').hidden=!open
+    promptBtn.setAttribute('aria-expanded',String(open))
+    if(!open)promptBtn.focus({preventScroll:true})
+  }
+  promptBtn.onclick=()=>toggleGuide(get('#sw-guide').hidden)
+  get('#sw-close').onclick=()=>toggleGuide(false)
+  const gapValues=(d,r)=>factors.map((_,i)=>scoreOK(r.s[i])?Math.max(0,...d.judges.map(j=>j.s[i]).filter(scoreOK).map(n=>Math.abs(n-r.s[i]))):0)
+  const largest=(d,r)=>{const v=gapValues(d,r);return v.indexOf(Math.max(...v))}
+  function delta(v,mine){
+    if(!scoreOK(v)||!scoreOK(mine))return ''
+    return v===mine?'Same':Math.abs(v-mine)+(v>mine?' higher':' lower')
+  }
+  const names=['You','Judge 1','Judge 2']
+  function scoreCell(n,v,mine){
+    const sub=n===0?'':delta(v,mine)
+    return '<span class="sw-cell sw-c'+n+'">'+(scoreOK(v)?'<b>'+v+'</b><span class="sw-meter"><i style="width:'+10*v+'%"></i></span><span class="sw-sub">'+sub+'</span>':'<span class="sw-blank">'+(v===null?'Skipped':'Unverified')+'</span>')+'</span>'
+  }
+  function tableView(d,r){
+    const scores=[r.s,...d.judges.map(j=>j.s)]
+    const gaps=gapValues(d,r),max=Math.max(...gaps),k=largest(d,r)
+    const who=d.judges.map((j,n)=>({v:j.s[k],n})).filter(x=>scoreOK(x.v)&&Math.abs(x.v-r.s[k])===max)
+    const summary=who.map(x=>'Judge '+(x.n+1)+' scored '+factors[k].toLowerCase()+' '+max+(max===1?' point':' points')+(x.v>r.s[k]?' higher':' lower')+' than you.').join(' ')
+    const note=max===0?'The judges matched your scores wherever you both gave a rating.':who.length===2&&who[0].v===who[1].v?'Both sample judges scored '+factors[k].toLowerCase()+' '+max+(max===1?' point':' points')+(who[0].v>r.s[k]?' higher':' lower')+' than you.':summary
+    const rows=factors.map((t,i)=>'<button type="button" data-focus="'+i+'" aria-controls="sw-focus" aria-pressed="'+(r.selected===i)+'" class="sw-grid sw-criterion'+(max>0&&gaps[i]===max?' sw-largest':'')+'"><span class="sw-rowhead"><b>'+t+'</b><span class="sw-read" id="sw-read'+i+'">'+(r.gaps[i].trim()?'Note added':'Reasons ›')+'</span></span>'+scores.map((s,k)=>scoreCell(k,s[i],r.s[i])).join('')+'</button>').join('')
+    return '<div class="w-spread"><h3>Compare scores</h3><span class="sw-out">Out of 10</span></div>'+
+     '<div class="sw-main '+(max?'':'sw-agree')+'"><strong>'+(max?'Biggest gap · '+factors[k]:'Agreement')+'</strong><div>'+clean(note)+'</div></div>'+
+     '<div><div class="sw-grid sw-headrow"><span class="sw-how">Select a row</span>'+names.map((t,i)=>'<span class="sw-chip sw-c'+i+'">'+t+'</span>').join('')+'</div>'+rows+'</div>'+
+     '<div class="w-caption">Each difference is measured from your score.</div>'+
+     '<div class="sw-brief"><b>Two fictional reviews</b><p>These scores illustrate a disagreement. No model was called.</p></div>'+
+     '<div class="w-spaced"><div class="w-brow">'+clean(d.course)+'</div><div class="w-copy"><b>'+clean(d.card.p)+'</b></div>'+
+     detail('Revisit question and explanation',displayCard(d,true))+''+'</div>'+
+     (r.g||r.fit?'<div class="w-prior">'+(r.g?'<p><b>General thoughts</b> · '+clean(r.g)+'</p>':'')+(r.fit?'<p><b>Difficulty</b> · '+clean(r.fit)+'</p>':'')+'</div>':'')
+  }
+  function explainView(d,r){
+    const i=r.selected
+    const why=d.judges.map((j,n)=>{
+      const diff=delta(j.s[i],r.s[i])
+      const original='<p>'+clean(j.reason)+'</p><p>'+clean(j.evidence)+'</p>'+(j.fix?'<p><b>Suggested change</b> · '+clean(j.fix)+'</p>':'')
+      return '<section class="sw-reason sw-c'+(n+1)+'"><div class="w-spread"><strong>'+names[n+1]+' · '+(scoreOK(j.s[i])?j.s[i]+'/10':'Unverified')+'</strong>'+(diff?'<span>'+diff+'</span>':'')+'</div><p>'+clean(j.why[i])+'</p>'+detail('Full example and evidence',original)+'</section>'
+    }).join('')
+    return '<div class="w-spread"><h3>'+factors[i]+'</h3><span class="w-caption">'+(i+1)+' of 4</span></div>'+
+      '<section class="sw-reason sw-c0"><div class="w-spread"><strong>'+(scoreOK(r.s[i])?'You · '+r.s[i]+'/10':'You skipped this score')+'</strong></div>'+(r.c[i]?'<p>'+clean(r.c[i])+'</p>':'')+'</section>'+
+      '<div class="sw-after"><b>Why they scored it this way</b><span>These examples show how two reviewers could read the same question differently.</span></div>'+why+
+      '<div class="sw-comment"><label for="sw-gap"><b>Your take on '+factors[i].toLowerCase()+'</b></label><textarea class="w-note" maxlength="560" rows="2" id="sw-gap" placeholder="What did they miss or get right?">'+clean(r.gaps[i])+'</textarea></div>'
+  }
+  function compare(d,r){
+    return '<div class="sw-detail" id="sw-focus" aria-live="polite">'+explainView(d,r)+'</div>'+
+      '<div class="w-cut">'+picks('Who caught your main concern?','caught',foundChoices,r.caught)+'</div>'+
+      '<div class="w-final"><label for="w-decision"><b>Overall verdict</b></label><textarea rows="1" class="w-note" id="w-decision" maxlength="500" placeholder="What should the judges do differently?">'+clean(r.n)+'</textarea></div>'+
+      '<div class="w-bar">'+back()+'<button type="button" class="w-button" id="w-talk">View notes</button><button type="button" id="w-forward" class="w-button w-primary">'+(state.i===data.length-1?'Finish':'Next question →')+'</button></div><div class="w-export" id="w-copy"></div>'
+  }
+  function bindGaps(d,r){
+    const buttons=[...body.querySelectorAll('[data-focus]')]
+    const bind=()=>{
+      const i=r.selected
+      bindNote(get('#sw-gap'),v=>{
+        r.gaps[i]=v
+        get('#sw-read'+i).textContent=v.trim()?'Note added':'Reasons ›'
+      })
+    }
+    bind()
+    for (const b of buttons)b.onclick=()=>{
+      r.selected=Number(b.dataset.focus)
+      buttons.forEach(el=>el.setAttribute('aria-pressed',String(b===el)))
+      get('#sw-focus').innerHTML=explainView(d,r)
+      bind();save()
+      get('#w-live').textContent='Showing '+factors[r.selected]+' explanations'
+    }
+  }
+  function fitNote(comment){
+    comment.style.height='auto'
+    if(comment.value)comment.style.height=(comment.scrollHeight+3)+'px'
+  }
+  let lastWidth=0
+  if(typeof ResizeObserver!=='undefined'){
+    const reflow=new ResizeObserver(entries=>{
+      const width=entries[0].contentRect.width
+      if(width===lastWidth)return
+      lastWidth=width
+      body.querySelectorAll('textarea.w-note').forEach(fitNote)
+    })
+    reflow.observe(root)
+  }
+  function bindNote(field,receive){
+    if(field.value)fitNote(field)
+    field.oninput=()=>{fitNote(field);receive(field.value);clearTimeout(timer);timer=setTimeout(save,200)}
+    field.onchange=save
+  }
+  function bindPicks(r,key,choices){
+    const buttons=body.querySelectorAll('[data-'+key+']')
+    buttons.forEach((b,i)=>b.onclick=()=>{
+      r[key]=r[key]===choices[i]?'':choices[i]
+      buttons.forEach((btn,j)=>btn.setAttribute('aria-pressed',String(r[key]===choices[j])))
+      save()
+    })
+  }
+  function bindDeck(r){
+    const i=r.stage,card=get('#sw-card'),knob=get('#sw-nav'),legend=get('#sw-mode')
+    const confirm=get('#sw-save'),keys=get('#sw-keys'),units=Array.from(body.querySelectorAll('[data-tap]'))
+    let down=null,proposed=null,busy=false,dist=0,wheelTimer,activeWheel=false
+    const ok=()=>card.isConnected&&current()===r&&r.stage===i&&!busy
+    const show=(value,usingKeys=false)=>{
+      proposed=value
+      const has=scoreOK(value)
+      if(has){
+        card.dataset.preview=value<5?'low':value>5?'high':'mid'
+        get('#sw-large').textContent=value
+        legend.textContent=usingKeys?'Enter to save':'Release to save'
+      }else{
+        delete card.dataset.preview
+        legend.textContent='Swipe to score'
+      }
+      const display=has?value:r.s[i]
+      knob.value=display??5
+      knob.setAttribute('aria-valuetext',scoreOK(display)?display+' out of 10':'Unrated. Use the arrows, then Enter.')
+      units.forEach((u,k)=>{
+        u.toggleAttribute('data-hot',value===k)
+        u.setAttribute('aria-pressed',String(display===k))
+      })
+      if(usingKeys||!has){
+        confirm.hidden=!scoreOK(display)
+        confirm.textContent=(has?'Save ':'Keep ')+(display??'')+'/10 →'
+        keys.textContent=scoreOK(display)?'':'← → to choose · Enter to save'
+      }
+    }
+    const reset=()=>{
+      down=null;clearTimeout(wheelTimer);activeWheel=false;dist=0
+      if(!ok())return
+      card.classList.remove('w-dragging')
+      card.style.transform=''
+      show(null)
+    }
+    const commit=(value,focus=false)=>{
+      if(!ok()||!scoreOK(value))return
+      busy=true
+      clearTimeout(wheelTimer)
+      const old=r.s[i]
+      const dir=Math.sign(value-5)
+      const tilt=dir*14
+      const isEdit=editing
+      last=isEdit?null:{i,old}
+      r.s[i]=value;r.stage=isEdit?3:i+1;editing=false
+      show(value)
+      legend.textContent='Saved'
+      save()
+      const finishTurn=()=>{
+        if(!card.isConnected||r!==current())return
+        draw()
+        const next=get('#sw-card')
+        if(focus){
+          const target=get('#sw-nav')||get('#sw-note0')
+          target?.focus({preventScroll:true})
+        }
+        if(!reduce()&&next&&next.animate)next.animate([{transform:'translateY(10px) scale(.96)'},{transform:'translateY(0) scale(1)'}],{duration:170,easing:'ease-out'})
+      }
+      if(!reduce()&&card.animate){
+        const end='translate('+dir*80+'%,'+(dir?-6:-30)+'%) rotate('+tilt+'deg) scale(.91)'
+        const anim=card.animate([{transform:card.style.transform||'none',opacity:1},{transform:end,opacity:0}],{delay:40,duration:175,easing:'ease-in',fill:'forwards'})
+        anim.finished.then(finishTurn,finishTurn)
+        setTimeout(finishTurn,340)
+      }else finishTurn()
+    }
+    const drag=dx=>{
+      const width=card.offsetWidth||300
+      const threshold=Math.max(12,Math.min(18,width*.05))
+      const limit=Math.max(85,Math.min(145,width*.35))
+      const displacement=Math.min(1,Math.abs(dx)/limit)*Math.sign(dx)
+      card.classList.add('w-dragging')
+      card.style.transform='translateX('+(displacement*22)+'%) rotate('+(displacement*8)+'deg)'
+      const delta=Math.abs(dx)<threshold?0:Math.min(5,1+Math.floor((Math.abs(dx)-threshold)*5/(limit-threshold)))
+      show(delta?5+Math.sign(dx)*delta:null)
+    }
+    bindNote(get('#sw-comment'),v=>r.c[i]=v)
+    show(null)
+    card.onpointerdown=e=>{
+      if(!ok()||down||e.button!==0||e.isPrimary===false)return
+      reset()
+      down={x:e.clientX,y:e.clientY,id:e.pointerId,active:false}
+      card.setPointerCapture(e.pointerId)
+      if(e.pointerType==='mouse')knob.focus({preventScroll:true})
+    }
+    card.onpointermove=e=>{
+      if(!down||e.pointerId!==down.id||!ok())return
+      const dx=e.clientX-down.x,dy=e.clientY-down.y
+      if(!down.active){
+        if(Math.max(Math.abs(dy),Math.abs(dx))<7)return
+        if(Math.abs(dy)>Math.abs(dx)){reset();return}
+        down.active=true
+      }
+      drag(dx)
+    }
+    card.onpointerup=e=>{
+      if(!down||e.pointerId!==down.id||!ok())return
+      const dx=e.clientX-down.x,dy=e.clientY-down.y
+      if(down.active||Math.abs(dx)>Math.abs(dy))drag(dx)
+      down=null
+      if(scoreOK(proposed))commit(proposed)
+      else{reset();knob.focus({preventScroll:true})}
+    }
+    card.onpointercancel=reset
+    card.onlostpointercapture=()=>{if(down)reset()}
+    card.addEventListener('wheel',e=>{
+      if(!ok()||down||e.ctrlKey||e.metaKey||Math.abs(e.deltaX)<=Math.abs(e.deltaY)*1.5)return
+      e.preventDefault()
+      if(performance.now()<wheelLock){wheelLock=performance.now()+230;return}
+      activeWheel=true
+      dist-=e.deltaX*(e.deltaMode===1?14:1)*.62
+      dist=Math.max(-160,Math.min(160,dist))
+      drag(dist)
+      clearTimeout(wheelTimer)
+      wheelTimer=setTimeout(()=>{
+        if(!ok()||!activeWheel)return
+        if(scoreOK(proposed)){wheelLock=performance.now()+280;commit(proposed)}
+        else reset()
+      },165)
+    },{passive:false})
+    const key=e=>{
+      if(!ok()||down||activeWheel||e.metaKey||e.altKey||e.ctrlKey||e.target.tagName==='TEXTAREA')return
+      const k=e.key
+      const start=proposed??r.s[i]??5
+      if(k==='Escape'){e.preventDefault();reset();return}
+      if(k==='Enter'||k===' '){
+        if(e.target!==knob)return
+        e.preventDefault()
+        if(!e.repeat)commit(proposed??r.s[i]??5,true)
+        return
+      }
+      const steps={ArrowRight:start+1,ArrowLeft:start-1,ArrowUp:start+1,ArrowDown:start-1,Home:0,End:10}
+      const num=Object.hasOwn(steps,k)?steps[k]:/^[0-9]$/.test(k)?Number(k):null
+      if(num===null)return
+      e.preventDefault()
+      knob.focus({preventScroll:true})
+      show(Math.max(0,Math.min(10,num)),true)
+    }
+    body.onkeydown=key
+    knob.oninput=()=>{if(ok())show(knob.valueAsNumber,true)}
+    confirm.onclick=e=>commit(proposed??r.s[i],e.detail===0)
+    units.forEach((u,n)=>u.onclick=e=>commit(n,e.detail===0))
+    if(get('#sw-undo'))get('#sw-undo').onclick=()=>{
+      if(!ok())return
+      if(last&&last.i===i-1)r.s[i-1]=last.old
+      last=null;r.stage--;save();draw()
+    }
+    if(get('#sw-cancel'))get('#sw-cancel').onclick=()=>{
+      if(!ok())return
+      editing=false;r.stage=3;save();draw()
+    }
+  }
+  function bindWrap(r){
+    const s=get('#w-range3'),acc=get('#w-accuracy'),out=get('#w-value3')
+    const refresh=()=>{
+      const v=r.s[3]
+      out.className='w-grade'
+      out.dataset.tier=s.parentElement.dataset.tier=v===null?'empty':v<=3?'poor':v>=8?'strong':'mid'
+      out.innerHTML=v===null?'Skipped':v+'<small>/10</small>'
+      s.setAttribute('aria-valuetext',v===null?'Skipped. Press Enter for 5 or use the arrow keys.':v+' out of 10')
+      get('#w-optional').textContent=v===null?' · Optional':' · '+v+'/10'
+      get('#w-clear').hidden=v===null
+    }
+    refresh()
+    const set=()=>{if(r.stage!==3||r.s[3]===s.valueAsNumber)return;r.s[3]=s.valueAsNumber;refresh();save()}
+    s.oninput=set;s.onclick=set
+    s.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();set()}}
+    s.onkeyup=e=>{if(['Home','End','ArrowLeft','ArrowRight','ArrowDown','ArrowUp'].includes(e.key))set()}
+    bindNote(get('#w-c3'),v=>r.c[3]=v)
+    get('#w-clear').onclick=()=>{r.s[3]=null;s.value='5';refresh();save()}
+    acc.ontoggle=()=>{
+      if(!acc.isConnected||r.accuracyOpen===acc.open)return
+      r.accuracyOpen=acc.open
+      if(acc.open)fitNote(get('#w-c3'))
+      save()
+    }
+    for(const b of body.querySelectorAll('[data-revise]')){
+      const i=Number(b.dataset.revise)
+      bindNote(get('#sw-note'+i),v=>r.c[i]=v)
+      b.onclick=()=>{last=null;editing=true;r.stage=i;save();draw()}
+    }
+    bindPicks(r,'fit',fitChoices)
+    bindNote(get('#w-general'),v=>r.g=v)
+    get('#w-next').onclick=()=>{
+      if(!complete(r)||r.stage!==3)return
+      r.stage=4;r.selected=largest(data[state.i],r);last=null;save();draw()
+    }
+  }
+  function followup(d,r){
+    const notes=r.c.map((t,i)=>t.trim()?factors[i]+' · '+t:'').filter(Boolean)
+    const gapNotes=r.gaps.map((t,i)=>t.trim()?factors[i]+' after comparing · '+t:'').filter(Boolean)
+    return ['Practice question '+(state.i+1)+' ('+d.id+').',d.course+' · '+d.context.level+' · '+d.context.lesson,d.card.q,d.card.p,'Each score is out of 10. The order is '+factors.join(', ')+'.','My scores are '+r.s.map(v=>v??'skipped').join(', ')+'.',...notes,...gapNotes,'Focus on '+factors[r.selected]+'.',r.fit?'Difficulty for this lesson · '+r.fit:'',r.g?'General thoughts · '+r.g:'',...d.judges.map((j,i)=>'Judge '+(i+1)+' gave '+j.s.join(', ')+'. '+j.reason+' Follow-up on '+factors[r.selected]+' · '+j.why[r.selected]),r.caught?'Who caught my concern · '+r.caught:'',r.n?'My take after seeing the scores · '+r.n:'','Help me decide whether the judges saw the same issue and resolve the main difference before moving on.'].filter(Boolean).join(String.fromCharCode(10))
+  }
+  function showText(t){
+    const box=get('#w-copy')
+    box.innerHTML='<label class="w-label" for="w-record">Review notes</label><textarea class="w-note" id="w-record" rows="5" readonly></textarea>'
+    const field=get('#w-record');field.value=t;field.focus();field.select()
+  }
+  function move(i){
+    if(i<0||i>=data.length||i>state.rows.length)return
+    if(i===state.rows.length){if(current().stage!==4)return;state.rows.push(fresh())}
+    state.i=i;last=null;editing=false;save();draw()
+  }
+  function bindCompare(d,r){
+    bindGaps(d,r)
+    bindPicks(r,"caught",foundChoices)
+    const field=get('#w-decision')
+    fitNote(field)
+    field.oninput=()=>{fitNote(field);r.n=field.value;clearTimeout(timer);timer=setTimeout(save,240)}
+    field.onchange=save
+    get('#w-forward').onclick=()=>{if(state.i+1<data.length)move(state.i+1);else{save();finish()}}
+    const talk=get('#w-talk')
+    talk.textContent='View notes'
+    talk.onclick=()=>showText(followup(d,r))
+  }
+  function finish(){
+    get('#w-live').textContent='Review complete'
+    body.innerHTML='<div class="w-record"><h3>Review complete</h3><div class="w-caption">Your feedback on the judges</div>'+state.rows.map((r,i)=>'<div class="w-spread"><button type="button" class="w-button" data-return="'+i+'">Question '+(i+1)+'</button><span>'+clean(data[i].course)+(r.caught?' · '+clean(r.caught):'')+'</span></div>'+(r.n?'<div class="w-copy">'+clean(r.n)+'</div>':'')).join('')+'<div><button type="button" class="w-button w-primary" id="w-all">View review data</button></div><div id="w-copy"></div></div>'
+    body.querySelectorAll('[data-return]').forEach(b=>b.onclick=()=>move(Number(b.dataset.return)))
+    get('#w-all').onclick=()=>showText(JSON.stringify(state.rows.map((r,i)=>({id:data[i].id,criteria:factors,scores:r.s,comments:r.c,differenceNotes:r.gaps,difficulty:r.fit,general:r.g,judges:data[i].judges.map(j=>j.s),caughtConcern:r.caught,decision:r.n})),null,2))
+  }
+  function draw(){
+    const r=current(),d=data[state.i],seen=state.rows.filter(x=>x.stage===4).length
+    body.onkeydown=null
+    get('#w-count').textContent='Question '+(state.i+1)+' of '+data.length
+    get('.w-progress').setAttribute('aria-valuenow',seen)
+    get('.w-track').style.width=(seen/data.length*100)+'%'
+    const panel=r.stage===4?compare(d,r):r.stage===3?wrapUp(d,r):deck(r)
+    const showAnswer=r.stage>=2
+    body.innerHTML='<div class="w-panel"><section class="w-sheet" aria-label="Course question">'+displayCard(d,showAnswer)+'</section><section class="w-block'+(r.stage>=3?' w-comparison':'')+'" aria-label="Review">'+panel+'</section></div>'
+    if(r.stage===4){get('.w-panel').classList.add('w-results');get('.w-sheet').innerHTML=tableView(d,r)}
+    if(get('#w-back'))get('#w-back').onclick=()=>move(state.i-1)
+    if(r.stage===4)bindCompare(d,r)
+    else if(r.stage===3)bindWrap(r)
+    else bindDeck(r)
+    get('#w-live').textContent='Question '+(state.i+1)+[' · Clarity',' · Usefulness',' · Answer and explanation. Rate teaching.',' · Review your scores',' · Judges revealed'][r.stage]
+  }
+  draw()
+  toggleGuide(true)
+  try{restore(JSON.parse(sessionStorage.getItem(version)))}catch{}
+  window.addEventListener('pagehide',()=>{if(timer)save()})
+})()
+</script>
+<footer>Swipe a card or tap a number to rate it. Your practice notes stay in this browser tab.</footer>
+</body>
+</html>
